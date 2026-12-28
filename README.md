@@ -1,8 +1,10 @@
 # SupplyTwin
 
+[![Release checks](https://github.com/Amirh-Alipour/SupplyTwin/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/Amirh-Alipour/SupplyTwin/actions/workflows/test.yml)
+
 **When does sharing emergency freight pay off?** Replay a supplier outage in northern Italy, reserve scarce capacity across two products and see the cost of each decision. The simulator combines real retail sales with a fictional logistics network.
 
-[Offline app](SupplyTwin.html) · [Results and limitations](docs/RESULTS.md) · [Model and data](docs/MODEL.md) · [Release history](CHANGELOG.md)
+[**Download the offline demo**](https://github.com/Amirh-Alipour/SupplyTwin/raw/refs/tags/v1.0.0/SupplyTwin.html) · [Results and limitations](docs/RESULTS.md) · [Model and data](docs/MODEL.md) · [Release history](CHANGELOG.md)
 
 ![Day five of a Milan dispatch outage in the interactive scenario lab](docs/scenario.png)
 
@@ -28,6 +30,12 @@ Download **SupplyTwin.html** and open the saved file in a modern browser. On Git
 | Can this predict a company's savings? | The retailer's transactions are observed. Costs, suppliers, outages, routes and transfers are simulated. No live operational data is connected. |
 
 [Four-family benchmark](docs/benchmark.csv) · [Paired allocation runs](docs/joint.csv) · [Daily example](docs/sharing.csv) · [Forecast view](docs/backtest.png) · [Mobile view](docs/mobile.png)
+
+### What if both plans can share capacity?
+
+A follow-up check gave the equal split the same borrowing rule and surcharge. With this change, the optimized reservations cost **€25.76 more** on average and filled **0.42 percentage points less** demand. The optimizer chooses quotas before borrowing is considered. A useful next experiment would include the transfer rule in the optimization itself.
+
+Run `python3 tools/compare_sharing.py` to reproduce the [paired comparison](docs/SupplyTwin-fair-comparison.csv) and [leave-one-period-out analysis](docs/SupplyTwin-sensitivity.csv). These 80 scenarios reuse ten sales periods.
 
 ## Verify the release
 
