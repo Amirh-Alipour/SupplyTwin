@@ -52,12 +52,12 @@ for r in rows:
     r['equalPlusSharing'] = cost/100
     r['equalPlusSharingFill'] = fill
 with (root/'SupplyTwin-fair-comparison.csv').open('w',newline='') as f:
-    w=csv.DictWriter(f,fieldnames=rows[0].keys())
+    w=csv.DictWriter(f,fieldnames=rows[0].keys(),lineterminator='\n')
     w.writeheader()
     w.writerows(rows)
 keys=['realized','equal','equalPlusSharing']
 with (root/'SupplyTwin-sensitivity.csv').open('w',newline='') as f:
-    w=csv.writer(f)
+    w=csv.writer(f,lineterminator='\n')
     w.writerow(['omitted_period','rows_used']+['saving_vs_'+k+'_eur' for k in keys])
     for skip in range(11):
         rs=[r for r in rows if int(r['fold'])!=skip]
