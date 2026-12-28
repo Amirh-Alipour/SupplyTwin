@@ -2,7 +2,9 @@
 
 [![Release checks](https://github.com/Amirh-Alipour/SupplyTwin/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/Amirh-Alipour/SupplyTwin/actions/workflows/test.yml)
 
-**When does sharing emergency freight pay off?** Replay a supplier outage in northern Italy, reserve scarce capacity across two products and see the cost of each decision. The simulator combines real retail sales with a fictional logistics network.
+SupplyTwin is an offline supply chain simulator. It uses daily sales from the UCI Online Retail dataset to compare demand forecasts and emergency freight allocations during a simulated supplier outage in northern Italy.
+
+Two product families compete for limited freight capacity. The simulator lets you trace how a reservation affects deliveries, stockouts and cost over the next 28 days. The sales are historical. The suppliers, routes, outages and prices are assumptions.
 
 [**Download the offline demo**](https://github.com/Amirh-Alipour/SupplyTwin/raw/refs/tags/v1.0.0/SupplyTwin.html) · [Results and limitations](docs/RESULTS.md) · [Model and data](docs/MODEL.md) · [Release history](CHANGELOG.md)
 
@@ -43,7 +45,9 @@ Across all ten periods, the optimized plan with sharing cost €25.76 more on av
 
 The [sensitivity table](docs/SupplyTwin-sensitivity.csv) shows why the choice of baseline matters. In the full sample, savings against a **fixed** equal split were €51.39. Giving both plans the same borrowing rule reverses that result. A new sales period would be a better test of a revised policy than choosing which historical periods to keep.
 
-## Verify the release
+## Reproduce the results on main
+
+The [v1.0.0 download](https://github.com/Amirh-Alipour/SupplyTwin/releases/tag/v1.0.0) includes the offline app. Use the current branch for the follow-up comparison and all seven output checks. The [release history](CHANGELOG.md) lists which files belong to each revision.
 
 Use Node.js 22+ and Python 3.11+. No dependencies are required for core checks.
 
