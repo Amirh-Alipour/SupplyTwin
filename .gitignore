@@ -1,0 +1,10 @@
+raw/
+__pycache__/
+.venv/
+
+*.sqlite*
+node_modules/
+private/
+.DS_Store
+SupplyTwin-*.csv
+SupplyTwin-*.zip

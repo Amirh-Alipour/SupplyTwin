@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SupplyTwin · Scenario lab</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="bar"><strong class="logo"><svg width="35" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#00b887" d="M1 10 18 1l17 9-17 9z"/><path fill="#00896f" d="m1 18 5-2.7 12 6.4 12-6.4 5 2.7-17 9z"/><path fill="#123d43" d="m1 26 5-2.7 12 6.4 12-6.4 5 2.7-17 9z"/></svg>SupplyTwin</strong>
+<nav><button class="active" aria-pressed="true" data-page="lab">Scenario lab</button><button data-page="joint">Allocation</button><button data-page="policies">Policies</button><button data-page="validation">Backtest</button><button data-page="methods">Methods</button></nav>
+<button id="export" class="outline"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Lab CSV</button></div></header>
+<main>
+<div class="intro"><div><h1>Supply network simulator</h1><p>Stress-test a supplier outage and compare recovery strategies.</p></div><div class="status"><i></i> Offline simulation <span>·</span> 28 days</div></div>
+<div class="filters"><label>Product family <select id="family"><option>Jumbo Bag</option><option>Lunch Bag</option><option>Regency</option><option>Pack of 72</option></select></label><label>Forecast model <select id="model"><option>Weekday mean</option><option>Last week</option><option>Boosted trees</option><option>Weekday median</option></select></label></div>
+<details id="importBox"><summary id="sourceTitle">Data · UCI Online Retail</summary>
+<div class="dataBody"><p>Use 364 consecutive days starting on a Monday. Columns are date, jumbo and lunch. Local data replace only those two series until you restore the example or reload. Processing stays in this tab.</p>
+<button id="template">↓ Example CSV</button><label class="fileLabel">Load CSV<input id="localFile" type="file" accept=".csv,text/csv"></label><button id="restore">Restore example</button><p id="fileStatus" role="status"></p></div></details>
+<div id="jointControls" hidden>
+<label>Shared units / day<select id="budget"></select></label>
+<label>Weight on worst 10%<select id="risk"></select></label>
+<label>Delayed dispatch<select id="delay"></select></label>
+</div>
+<div class="layout">
+<aside class="card">
+<div class="heading"><h2>Scenario inputs</h2><button id="reset">↺ &nbsp;Reset</button></div>
+<label for="site">Disrupted supplier</label><select id="site"><option>Milan</option><option>Turin</option><option>Venice</option></select>
+<div id="ranges"></div>
+<div class="presets"><label>Presets · Jumbo Bag / mean</label><div><button data-case="0">Short outage</button><button data-case="1">Demand spike</button><button data-case="2">High freight</button><button data-case="3">Replay loss</button></div></div>
+<section id="idea" aria-live="polite"></section>
+</aside>
+<section id="joint" hidden></section><div id="lab">
+<div class="card map"><div class="maphead"><div><small>DISPATCH NETWORK</small><h2>Northern Italy</h2></div><button id="expand" aria-label="Expand network" title="Toggle map size"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div>
+<svg id="map" viewBox="0 0 900 400" aria-label="Simulated inbound routes to Bologna"></svg>
+<div class="legend"><span>Regular</span><span>Disrupted</span><span>Backup</span><em>Simulated routes</em></div></div>
+<section class="timeline card"><div class="scrub"><button id="play" aria-label="Play replay">▶︎</button><b id="dayBadge"></b><input type="range" min="1" max="28" value="5" aria-label="Replay day" id="daySlider"><strong id="phase"></strong></div><div id="flow"></div></section>
+<div id="metrics"></div>
+<div class="card plot"><div class="heading"><h2>Inventory over time</h2><div class="keys"><span>Standard</span><span>Selected policy</span></div></div>
+<div id="chart"></div><div id="readout"></div></div>
+</div>
+<section class="card detail" id="policies" hidden></section>
+<section class="card detail" id="validation" hidden></section>
+<section class="card detail" id="methods" hidden>
+<small>MODEL NOTES &nbsp; / &nbsp; V1.0</small><h2>What is real here?</h2>
+<p>The included data come from <a href="https://doi.org/10.24432/C5BW33">D. Chen, Online Retail, UCI (2015)</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We aggregate positive-quantity, positive-price, non-cancelled lines whose trimmed description starts with “JUMBO BAG ”, “LUNCH BAG ”, “REGENCY ” or “PACK OF 72 ” across all countries. Missing days count as zero. Sales are a proxy for demand and may hide stockouts.</p>
+<h3>What is simulated?</h3><p>The Italian routes, outage, costs and capacities are hypothetical. Turin, Milan and Venice can ship 350, 550 and 300 units per day. Bologna opens with five days of historical mean sales. Each day, deliveries arrive, sales draw down stock and unmet demand is lost. After sales, suppliers replenish toward the target for next morning. A failed supplier stops dispatching during the outage. Genoa covers the residual gap up to the selected cap only on outage days. No orders leave on the last day.</p>
+<h3>How is the policy chosen?</h3><p>We draw 128 four-week demand paths by resampling the previous 12 complete weeks with replacement. Each cap faces the same draws. The lowest mean cost wins, with ties going to the smaller cap. We then replay the next 28 days separately. The demand adjustment applies to both sets. One replay cannot establish future savings.</p>
+<h3>What does cost include?</h3><p>€2.20 of lost contribution per missed unit, €0.02 per closing unit per day and the chosen express premium per unit dispatched. Regular unit costs are embedded in contribution. There is no reservation fee, terminal value or fixed overhead. Fill rate is units sold divided by requested units.</p>
+<h3>How are forecasts validated?</h3><p>Backtest uses ten non-overlapping 28-day test periods with rolling 84-day histories. The lab shows period 10. Weekday mean resamples historical weeks directly. Last week repeats the latest week. Boosted trees learn weekday and time splits from residuals. For both alternatives we shift sampled days by their forecast difference from the weekday mean, clipping below zero. The weekday median also shifts sampled paths but uses a different band. Its half-width is the 68th smallest absolute error across 84 leave-one-week-out weekday predictions. Other models use empirical P10 and P90. It can miss its 80% target.</p><p>WAPE divides summed absolute errors by total adjusted demand. Regret compares each decision with the cheapest of eight caps in hindsight. All models use the same initial stock per period. Product families run separately with identical hypothetical logistics.</p>
+<h3>Shared allocation</h3><p>Jumbo and Lunch share the regular network 60/40. A 50-unit grid enumerates every pair of emergency reservations within the daily budget. Fixed quotas stay idle when unused. The daily sharing comparison lends unused emergency quotas after both products place their orders. Each borrowed unit costs an extra €0.10. The reservation search scores fixed policies only. The two products resample the same weeks. A delayed dispatch arrives one day later for both products. Pending stock reduces the replenishment gap. Choose the weight on CVaR90, the mean of the worst 10% of combined simulated costs. The remaining weight goes to average cost. The plan stays fixed through each test period.</p><p>Map data © Natural Earth, public domain. Routes are schematic. This offline prototype has no live inventory connection.</p></section>
+</div>
+<footer>SupplyTwin &nbsp; / &nbsp; v1.0 <span><span id="sourceFoot">UCI Online Retail · four product families</span> &nbsp; / &nbsp; Simulated logistics</span></footer>
+</main>
+<script src="data/sales.js"></script><script src="data/lunch.js"></script><script src="data/regency.js"></script><script src="data/pack.js"></script><script src="data/map.js"></script><script src="engine.js"></script><script src="forecast.js"></script><script src="joint.js"></script><script src="sharing.js"></script><script src="inputs.js"></script><script src="allocation.js"></script><script src="app.js"></script></body></html>

@@ -1,0 +1,60 @@
+# SupplyTwin
+
+**When does sharing emergency freight pay off?** Replay a supplier outage in northern Italy, reserve scarce capacity across two products and see the cost of each decision. The simulator combines real retail sales with a fictional logistics network.
+
+[Offline app](SupplyTwin.html) · [Results and limitations](docs/RESULTS.md) · [Model and data](docs/MODEL.md) · [Release history](CHANGELOG.md)
+
+![Day five of a Milan dispatch outage in the interactive scenario lab](docs/scenario.png)
+
+## Run locally
+
+Download **SupplyTwin.html** and open the saved file in a modern browser. On GitHub, use **Download raw file**. The app contains all scripts, maps and data. For development, run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and visit http://127.0.0.1:8000/.
+
+## A two-minute review
+
+1. **Scenario lab** — Press play. On day 5 Milan stops dispatching. Compare today's receipts with the emergency units ordered for tomorrow. Click a different supplier to rerun the model.
+2. **Allocation** — Reset, then choose period 4. Lending 462 units of idle capacity saves €653.76 against the selected fixed plan. Equal splitting costs even less. Select period 3 to see the surcharge outweigh the benefit.
+3. **Backtest** — Reset and select Lunch Bag. The weekday mean has lower forecast error, while repeating the last week yields the lowest average cost. Inspect all ten periods, including losses.
+4. **Data** — Load the [sample CSV](docs/example.csv) or two local demand series. The file stays in the browser. Download Sharing CSV from Allocation for [SQLite reconciliation](docs/MODEL.md).
+
+![Reservation grid and realized costs for the fourth replay](docs/allocation.png)
+
+## What the evidence supports
+
+| Question | Finding |
+|---|---|
+| Is borrowing reliably cheaper than keeping quotas fixed? | Across 80 scenario-period combinations there were 27 wins, 16 losses and 37 ties. Median savings were zero. |
+| Does sharing also beat a simple equal split? | In 30 comparisons it cost less and in 36 it cost more. The other 14 tied. |
+| Can this predict a company's savings? | The retailer's transactions are observed. Costs, suppliers, outages, routes and transfers are simulated. No live operational data is connected. |
+
+[Four-family benchmark](docs/benchmark.csv) · [Paired allocation runs](docs/joint.csv) · [Daily example](docs/sharing.csv) · [Forecast view](docs/backtest.png) · [Mobile view](docs/mobile.png)
+
+## Verify the release
+
+Use Node.js 22+ and Python 3.11+. No dependencies are required for core checks.
+
+```sh
+python3 tools/verify.py
+python3 tools/inventory.py docs/sharing.csv --db inventory.sqlite --name demo
+```
+
+The first command runs the unit tests, rebuilds CSV reports and the portable app, and compares outputs byte for byte. Run it in a clean checkout, as it rewrites generated files. The second stores 56 reconciled product-days and reports €8,361.16. Use a new run name for a second import.
+
+Optional Chromium tests cover both entry points, custom input, downloads and four responsive widths. They start and close their own loopback server.
+
+```sh
+npm install --no-save --no-package-lock playwright@1.56.1
+npx playwright install chromium
+node tools/browser.cjs
+```
+
+GitHub Actions runs checks and attaches the offline app. To host a public static demo, enable GitHub Pages from the repository root or serve only the portable file as `index.html`. Review your repository for private input before publishing.
+
+## Implementation
+
+- `engine.js` and `forecast.js` handle single-product replenishment, rolling predictions and uncertainty.
+- `joint.js` searches the reservation grid. `sharing.js` evaluates daily cross-product transfers.
+- `app.js`, `allocation.js` and `inputs.js` implement the interface, exports and local data validation.
+- `tools/` contains Python reconciliation, independent decision checks, data preparation and release scripts.
+
+**Data credit** · [UCI Online Retail, D. Chen, 2015](https://doi.org/10.24432/C5BW33), transformed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cartography from Natural Earth, public domain. See [NOTICE](NOTICE.md) for permissions and transformations.

@@ -1,0 +1,2553 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SupplyTwin · Scenario lab</title><style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f6f8;
+  color: #152637;
+  font:
+    14px/1.5 "Inter",
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  --green: #007c63;
+  --line: #dfe5e9;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+  font-weight: 600;
+}
+button:hover,
+a,
+#reset {
+  color: var(--green);
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.bar,
+main {
+  max-width: 1392px;
+  margin: auto;
+  padding: 0 4%;
+}
+.bar,
+.logo,
+nav,
+.outline,
+.intro,
+.heading,
+.maphead,
+.status,
+.legend,
+.keys,
+footer,
+#readout {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  height: 74px;
+  gap: 6%;
+}
+.logo {
+  font-size: 23px;
+  letter-spacing: -1px;
+  gap: 9px;
+}
+nav {
+  height: 100%;
+  gap: 30px;
+  color: #607080;
+}
+nav button {
+  height: 100%;
+  font-size: 14px;
+  border-bottom: 3px solid transparent;
+  padding-top: 3px;
+}
+nav .active {
+  color: var(--green);
+  border-color: #00ae83;
+}
+.outline,
+select,
+.presets button {
+  border: 1px solid #d5dee4;
+  border-radius: 8px;
+  background: white;
+}
+.outline {
+  margin-left: auto;
+  padding: 9px 14px;
+  gap: 8px;
+  font-size: 13px;
+}
+button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.intro,
+.heading,
+.maphead,
+footer,
+#readout {
+  justify-content: space-between;
+}
+.intro {
+  margin: 28px 0 23px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  line-height: 1.35;
+}
+p,
+footer,
+#readout {
+  color: #617181;
+}
+.intro p {
+  margin-top: 4px;
+}
+.status {
+  gap: 9px;
+  color: #516272;
+  font-size: 13px;
+}
+.status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #08ae84;
+  box-shadow: 0 0 0 4px #d9f3ec;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 288px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.card,
+#metrics article {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: 0 2px 3px #16283a04;
+}
+aside {
+  padding: 21px;
+}
+h2 {
+  font-size: 17px;
+  letter-spacing: -0.4px;
+}
+#reset {
+  font-size: 13px;
+}
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+  margin: 23px 0 10px;
+}
+select {
+  width: 100%;
+  padding: 10px;
+  font-weight: 500;
+}
+output {
+  float: right;
+  color: var(--green);
+  background: #e5f6f1;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+}
+input {
+  width: 100%;
+  margin: 8px 0;
+  height: 5px;
+  appearance: none;
+  border-radius: 8px;
+}
+input::-webkit-slider-thumb {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  background: white;
+  border: 4px solid #009e7e;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #0002;
+}
+.ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #6b7987;
+}
+.presets {
+  border-top: 1px solid var(--line);
+  margin: 22px 0;
+}
+.presets div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.presets button {
+  padding: 6px 9px;
+  font-size: 12px;
+}
+.presets button:hover,
+.outline:hover {
+  background: #effaf7;
+}
+#idea {
+  padding: 16px;
+  background: #edf9f5;
+  color: #095b4c;
+  border: 1px solid #c6ebdf;
+  border-radius: 11px;
+}
+small {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+#idea strong {
+  display: block;
+  font-size: 19px;
+  margin: 6px 0;
+}
+#idea p {
+  font-size: 13px;
+  color: #36665c;
+}
+#idea button {
+  margin-top: 14px;
+  font-size: 13px;
+}
+#lab {
+  display: grid;
+  gap: 16px;
+}
+.map {
+  position: relative;
+  background: #0b1c2d;
+  color: white;
+  overflow: hidden;
+  border: none;
+  isolation: isolate;
+}
+#map {
+  display: block;
+  width: 100%;
+  margin: -1% 0 0;
+}
+.maphead,
+.legend {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 19px 24px;
+  pointer-events: none;
+}
+.maphead {
+  top: 0;
+  background: linear-gradient(#09192bd9, transparent);
+}
+.maphead small {
+  color: #a7bacd;
+}
+.maphead h2 {
+  font-size: 21px;
+}
+.maphead button {
+  pointer-events: auto;
+  background: #ffffff13;
+  color: white;
+  border: 1px solid #ffffff40;
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+}
+.legend {
+  bottom: 0;
+  gap: 21px;
+  font-size: 12px;
+  background: linear-gradient(transparent, #071729ed);
+  padding-top: 35px;
+}
+.legend span:before,
+.keys span:before {
+  content: "";
+  display: inline-block;
+  width: 19px;
+  border-top: 3px solid #66b9ff;
+  vertical-align: middle;
+  margin-right: 7px;
+}
+.legend span:nth-child(2):before {
+  border-top: 3px dashed #ff826d;
+}
+.legend span:nth-child(3):before {
+  border-color: #42f1c1;
+}
+em {
+  margin-left: auto;
+  font-style: normal;
+  color: #b1bfce;
+}
+.node {
+  cursor: pointer;
+}
+.node:hover circle,
+.node:focus circle {
+  stroke: white;
+}
+.map.big {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  align-content: center;
+  border-radius: 0;
+}
+.big #map {
+  max-height: 95vh;
+}
+#metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+#metrics article {
+  padding: 16px 19px;
+  font-size: 13px;
+  color: #566677;
+}
+#metrics strong {
+  display: block;
+  color: #122535;
+  font-size: 28px;
+  letter-spacing: -1px;
+  margin: 3px 0;
+}
+#metrics b {
+  color: var(--green);
+}
+#metrics .bad {
+  color: #ac4537;
+}
+.plot,
+.detail {
+  padding: 21px 24px;
+}
+.keys {
+  gap: 18px;
+  font-size: 12px;
+}
+.keys span:before {
+  border-color: #f48b65;
+}
+.keys span + span:before {
+  border-color: #009b7d;
+}
+#chart svg {
+  width: 100%;
+  display: block;
+  touch-action: pan-y;
+}
+#readout {
+  font-size: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+footer {
+  margin: 22px 0 36px;
+  font-size: 12px;
+}
+.detail h2 {
+  font-size: 25px;
+  margin: 10px 0;
+}
+.detail h3 {
+  margin: 22px 0 6px;
+}
+.detail p {
+  line-height: 1.8;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+  font-variant-numeric: tabular-nums;
+}
+td,
+th {
+  text-align: right;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--line);
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+}
+th {
+  font-size: 12px;
+  color: #627181;
+}
+.win {
+  background: #e6faf3;
+  color: #036b55;
+  font-weight: bold;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 1000px) {
+  .bar,
+  main {
+    padding: 0 2%;
+  }
+  .layout {
+    grid-template-columns: 245px minmax(0, 1fr);
+    gap: 12px;
+  }
+  aside {
+    padding: 15px;
+  }
+  #metrics {
+    gap: 7px;
+  }
+  #metrics article {
+    padding: 12px;
+    font-size: 12px;
+  }
+  .maphead,
+  .legend {
+    padding: 10px 14px;
+  }
+  .maphead h2 {
+    font-size: 17px;
+  }
+  .maphead small {
+    font-size: 9px;
+  }
+  .plot {
+    padding: 16px;
+  }
+}
+@media (max-width: 790px) {
+  .bar {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 12px;
+    gap: 8px;
+  }
+  nav {
+    width: 100%;
+    order: 3;
+    height: 44px;
+    justify-content: space-around;
+    gap: 5px;
+  }
+  nav button {
+    font-size: 13px;
+  }
+  .layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .intro {
+    margin: 18px 0;
+  }
+  .status,
+  em {
+    display: none;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  .intro p {
+    font-size: 13px;
+  }
+  .bar,
+  main {
+    padding-inline: 4%;
+  }
+  aside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    align-items: center;
+  }
+  aside .heading,
+  #ranges,
+  #idea,
+  .presets {
+    grid-column: 1/-1;
+  }
+  #ranges {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 18px;
+  }
+  label {
+    margin: 8px 0;
+    font-size: 12px;
+  }
+  .presets {
+    margin: 0;
+  }
+  .presets label {
+    display: none;
+  }
+  .presets div {
+    margin-top: 10px;
+  }
+  .presets button {
+    font-size: 11px;
+    padding: 5px;
+  }
+  #idea {
+    padding: 10px;
+  }
+  #idea strong {
+    display: inline;
+    margin-left: 10px;
+    font-size: 15px;
+  }
+  #idea button {
+    margin-top: 5px;
+  }
+  #metrics article {
+    padding: 9px;
+    font-size: 11px;
+  }
+  #metrics strong {
+    font-size: 21px;
+  }
+  .maphead,
+  .legend {
+    position: static;
+    font-size: 11px;
+    gap: 10px;
+  }
+  .maphead small {
+    display: none;
+  }
+  .keys {
+    gap: 8px;
+    font-size: 10px;
+  }
+  .plot .heading,
+  footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .detail {
+    padding: 13px;
+  }
+  td,
+  th {
+    font-size: 11px;
+    padding: 9px 4px;
+  }
+  .map.big {
+    grid-template-columns: 100%;
+  }
+}
+@media (max-width: 600px) {
+  #chart text {
+    font-size: 21px;
+  }
+  #chart text[y="197"]:nth-last-of-type(even) {
+    visibility: hidden;
+  }
+  #chart text[text-anchor="end"] {
+    font-size: 16px;
+  }
+  #map text[font-size="19"] {
+    font-size: 23px;
+  }
+  #map text[font-size="11"] {
+    font-size: 14px;
+  }
+  #map g[letter-spacing="1"] {
+    display: none;
+  }
+}
+.filters,
+.filters label,
+.folds,
+.insight,
+.risk > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.filters {
+  gap: 26px;
+  margin: 0 0 18px;
+}
+.filters label {
+  margin: 0;
+  color: #526576;
+}
+.filters select {
+  width: auto;
+  min-width: 170px;
+  color: #152637;
+}
+#foldcsv,
+.detail small {
+  color: var(--green);
+}
+.insight {
+  margin: 17px 0;
+  background: #e8f7f3;
+  color: #075b50;
+  padding: 14px;
+  border-radius: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.folds {
+  margin: 12px 0 8px;
+  gap: 8px;
+}
+.folds button {
+  border-radius: 8px;
+  height: 39px;
+  flex: 1;
+  background: #edf1f5;
+  color: #526579;
+}
+.folds .loss {
+  background: #ffede7;
+  color: #9e3f22;
+}
+.folds .gain {
+  background: #c9f5e8;
+  color: #006e59;
+}
+.folds button[aria-pressed="true"] {
+  outline: 2px solid #16364b;
+  outline-offset: 2px;
+}
+.forecast {
+  background: #102539;
+  color: white;
+  border-radius: 14px;
+  padding: 20px;
+  margin: 17px 0 10px;
+}
+.forecast svg {
+  display: block;
+  width: 100%;
+  fill: #aac0d3;
+  font-size: 15px;
+}
+.forecast > span {
+  float: right;
+}
+.forecast div {
+  color: #40efbb;
+}
+.forecast span {
+  color: #88c9ff;
+}
+.note {
+  font-size: 13px;
+}
+.tablewrap {
+  overflow: auto;
+}
+.risk {
+  margin: 15px 0;
+}
+.risk > div {
+  padding: 4px 0;
+}
+.risk b {
+  width: 32px;
+}
+.risk span {
+  flex: 1;
+}
+.risk i {
+  display: block;
+  height: 6px;
+  border-radius: 2px;
+  background: #009b7d;
+}
+.risk i + i {
+  margin-top: 2px;
+  background: #69aff8;
+}
+.risk strong {
+  width: 56px;
+  color: var(--green);
+  font-size: 12px;
+}
+@media (max-width: 1050px) {
+  nav {
+    gap: 14px;
+  }
+  .bar {
+    gap: 3%;
+  }
+}
+@media (max-width: 790px) {
+  .filters {
+    gap: 10px;
+  }
+  .filters label {
+    display: block;
+    flex: 1;
+    font-size: 12px;
+  }
+  .filters select {
+    width: 100%;
+    min-width: 0;
+    margin-top: 3px;
+  }
+  nav button {
+    font-size: 11px;
+  }
+  nav {
+    gap: 4px;
+  }
+  .forecast {
+    font-size: 11px;
+    padding: 10px;
+  }
+  .forecast svg {
+    font-size: 21px;
+  }
+  .folds {
+    gap: 5px;
+  }
+  .folds button {
+    height: 30px;
+    font-size: 11px;
+  }
+  .insight {
+    font-size: 12px;
+  }
+  .detail table {
+    font-size: 11px;
+  }
+  .detail {
+    width: 100%;
+  }
+  .tablewrap td,
+  .tablewrap th {
+    padding: 8px 3px;
+    font-size: 10px;
+  }
+}
+.fees {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.fees button {
+  background: #edf2f6;
+  padding: 10px;
+  flex: 1;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.fees b {
+  display: block;
+  font-size: 18px;
+  margin-top: 4px;
+}
+.fees button[aria-pressed="true"] {
+  background: #006c59;
+  color: white;
+}
+#joint {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 16px;
+}
+#jointControls,
+.split,
+.numbers,
+.reserve,
+#inspect div {
+  display: flex;
+  gap: 14px;
+}
+#jointControls {
+  margin-bottom: 18px;
+}
+#jointControls label {
+  margin: 0;
+  flex: 1;
+}
+#jointControls select {
+  margin-top: 5px;
+}
+.jointTop,
+.matrix {
+  padding: 21px 24px;
+}
+.jointTop h2,
+.matrix h2 {
+  margin: 8px 0 3px;
+  font-size: 23px;
+}
+#joint small,
+#joint button:not(.folds button, .cells button) {
+  color: #00765f;
+}
+.matrix {
+  background: linear-gradient(125deg, #0d2134, #142f45);
+  color: #fff;
+  border-radius: 15px;
+}
+.matrix .heading {
+  padding-bottom: 11px;
+  border-bottom: 1px solid #335168;
+  margin-bottom: 12px;
+}
+#joint .matrix small,
+.matrix p,
+.matrix .heading span {
+  color: #b4cfdf;
+  font-size: 12px;
+}
+.split {
+  justify-content: space-between;
+  align-items: center;
+  gap: 6%;
+}
+.split > div {
+  flex: 1;
+  min-width: 0;
+}
+.cells {
+  display: grid;
+  gap: 3px;
+  grid-template-columns: repeat(var(--n), 1fr);
+  grid-template-rows: repeat(var(--n), 1fr);
+  aspect-ratio: 1;
+  max-width: 290px;
+  margin: 12px 0;
+}
+.cells button {
+  border-radius: 4px;
+  line-height: 1;
+  color: white;
+  font-size: 12px;
+  min-width: 0;
+  min-height: 0;
+}
+.cells .chosen,
+.cells button:focus,
+.cells button:hover {
+  outline: 2px solid white;
+  outline-offset: -1px;
+  color: #0b2942;
+}
+.numbers {
+  margin: 10px 0;
+  justify-content: space-between;
+}
+.numbers b {
+  font-size: 29px;
+  color: #44ebbd;
+}
+.numbers b:nth-child(2) {
+  color: #79c1ff;
+}
+.numbers b:last-child {
+  color: #bbcad6;
+}
+.numbers span {
+  display: block;
+  font-size: 12px;
+}
+.reserve {
+  background: #41566b;
+  border-radius: 6px;
+  overflow: hidden;
+  height: 10px;
+  gap: 0;
+}
+.reserve i {
+  background: #44ebbd;
+}
+.reserve i + i {
+  background: #79c1ff;
+}
+#inspect {
+  background: #0b1c2e;
+  padding: 16px;
+  border-radius: 10px;
+  margin: 17px 0 10px;
+}
+#inspect div {
+  justify-content: space-between;
+  margin-top: 8px;
+  color: #acc6d9;
+}
+#inspect strong {
+  color: white;
+}
+@media (max-width: 1100px) {
+  nav {
+    gap: 12px;
+  }
+  .bar {
+    gap: 2%;
+  }
+  .split {
+    gap: 3%;
+  }
+  .matrix {
+    padding: 14px;
+  }
+}
+@media (max-width: 900px) {
+  nav button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 790px) {
+  #joint {
+    width: 100%;
+  }
+  .jointTop {
+    padding: 13px;
+  }
+  .jointTop h2 {
+    font-size: 18px;
+  }
+  #jointControls {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  #jointControls label {
+    font-size: 11px;
+    min-width: 100px;
+  }
+  #jointControls select {
+    padding: 8px 2px;
+  }
+  .bar nav {
+    overflow-x: auto;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  nav button {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .split {
+    display: block;
+  }
+  .split > div + div {
+    margin-top: 20px;
+  }
+  .cells {
+    max-width: 250px;
+  }
+  .matrix .heading span {
+    font-size: 10px;
+  }
+  #joint .matrix small {
+    font-size: 10px;
+  }
+  #joint .heading button {
+    font-size: 11px;
+  }
+}
+main {
+  position: relative;
+}
+#importBox {
+  margin: -54px 0 18px auto;
+  width: fit-content;
+  max-width: 100%;
+  padding: 8px 11px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--green);
+}
+#importBox[open] {
+  margin: 0 0 18px;
+  width: 100%;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.dataBody {
+  padding: 10px;
+}
+.fileLabel {
+  display: inline-block;
+  margin: 12px 18px;
+  color: #23455b;
+}
+.fileLabel input {
+  appearance: auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  margin-left: 10px;
+}
+.timeline {
+  padding: 14px 20px;
+}
+.scrub,
+#flow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.scrub b,
+.scrub strong {
+  white-space: nowrap;
+  font-size: 13px;
+}
+.scrub button {
+  background: #08775f;
+  color: white;
+  min-width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+.scrub input {
+  background: #d6e1e9;
+  min-width: 45px;
+}
+.scrub strong {
+  color: var(--green);
+}
+.scrub strong.offline {
+  color: #bb472d;
+}
+#flow {
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 12px;
+  color: #556878;
+}
+#flow b {
+  display: block;
+  color: #193044;
+  font-size: 17px;
+}
+#planList {
+  background: #14364f;
+  color: white;
+  border: 1px solid #638299;
+  font-size: 13px;
+}
+.cells button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px #ffc656;
+}
+.sharebars {
+  display: flex;
+  gap: 5px;
+  margin: 12px 0 28px;
+}
+.sharebars button {
+  flex: 1;
+  height: 86px;
+  background: linear-gradient(
+    transparent 49%,
+    #cbd6db 49% 51%,
+    transparent 51%
+  );
+  position: relative;
+  border-radius: 7px;
+}
+.sharebars button[aria-pressed="true"] {
+  background-color: #edf3f7;
+}
+.sharebars i {
+  position: absolute;
+  width: 60%;
+  left: 20%;
+  bottom: 50%;
+  border-radius: 3px;
+}
+.sharebars i.negative {
+  top: 50%;
+  bottom: auto;
+}
+.sharebars span {
+  position: absolute;
+  top: 100%;
+  font-size: 12px;
+  left: 0;
+  right: 0;
+}
+.sharing table {
+  margin: 8px 0;
+}
+:focus-visible {
+  outline: 3px solid #277acc;
+  outline-offset: 3px;
+}
+@media (max-width: 1000px) {
+  #importBox {
+    margin: 0 0 12px;
+  }
+  .filters {
+    margin-bottom: 10px;
+  }
+}
+@media (max-width: 790px) {
+  .timeline {
+    padding: 10px;
+  }
+  .scrub {
+    gap: 7px;
+  }
+  .scrub strong,
+  .scrub b {
+    font-size: 11px;
+  }
+  #flow {
+    gap: 4px;
+    font-size: 10px;
+  }
+  #flow b {
+    font-size: 13px;
+  }
+  .fileLabel input {
+    margin: 8px 0;
+  }
+  .fileLabel {
+    margin: 10px 0;
+    display: block;
+  }
+  .sharing .heading {
+    gap: 12px;
+  }
+  .bar nav {
+    padding-bottom: 2px;
+  }
+  .layout > * {
+    min-width: 0;
+  }
+  #importBox {
+    font-size: 12px;
+  }
+  .maphead h2 {
+    font-size: 15px;
+  }
+  #metrics strong {
+    font-size: clamp(15px, 4.7vw, 21px);
+  }
+}
+</style></head>
+<body>
+<header><div class="bar"><strong class="logo"><svg width="35" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#00b887" d="M1 10 18 1l17 9-17 9z"/><path fill="#00896f" d="m1 18 5-2.7 12 6.4 12-6.4 5 2.7-17 9z"/><path fill="#123d43" d="m1 26 5-2.7 12 6.4 12-6.4 5 2.7-17 9z"/></svg>SupplyTwin</strong>
+<nav><button class="active" aria-pressed="true" data-page="lab">Scenario lab</button><button data-page="joint">Allocation</button><button data-page="policies">Policies</button><button data-page="validation">Backtest</button><button data-page="methods">Methods</button></nav>
+<button id="export" class="outline"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Lab CSV</button></div></header>
+<main>
+<div class="intro"><div><h1>Supply network simulator</h1><p>Stress-test a supplier outage and compare recovery strategies.</p></div><div class="status"><i></i> Offline simulation <span>·</span> 28 days</div></div>
+<div class="filters"><label>Product family <select id="family"><option>Jumbo Bag</option><option>Lunch Bag</option><option>Regency</option><option>Pack of 72</option></select></label><label>Forecast model <select id="model"><option>Weekday mean</option><option>Last week</option><option>Boosted trees</option><option>Weekday median</option></select></label></div>
+<details id="importBox"><summary id="sourceTitle">Data · UCI Online Retail</summary>
+<div class="dataBody"><p>Use 364 consecutive days starting on a Monday. Columns are date, jumbo and lunch. Local data replace only those two series until you restore the example or reload. Processing stays in this tab.</p>
+<button id="template">↓ Example CSV</button><label class="fileLabel">Load CSV<input id="localFile" type="file" accept=".csv,text/csv"></label><button id="restore">Restore example</button><p id="fileStatus" role="status"></p></div></details>
+<div id="jointControls" hidden>
+<label>Shared units / day<select id="budget"></select></label>
+<label>Weight on worst 10%<select id="risk"></select></label>
+<label>Delayed dispatch<select id="delay"></select></label>
+</div>
+<div class="layout">
+<aside class="card">
+<div class="heading"><h2>Scenario inputs</h2><button id="reset">↺ &nbsp;Reset</button></div>
+<label for="site">Disrupted supplier</label><select id="site"><option>Milan</option><option>Turin</option><option>Venice</option></select>
+<div id="ranges"></div>
+<div class="presets"><label>Presets · Jumbo Bag / mean</label><div><button data-case="0">Short outage</button><button data-case="1">Demand spike</button><button data-case="2">High freight</button><button data-case="3">Replay loss</button></div></div>
+<section id="idea" aria-live="polite"></section>
+</aside>
+<section id="joint" hidden></section><div id="lab">
+<div class="card map"><div class="maphead"><div><small>DISPATCH NETWORK</small><h2>Northern Italy</h2></div><button id="expand" aria-label="Expand network" title="Toggle map size"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div>
+<svg id="map" viewBox="0 0 900 400" aria-label="Simulated inbound routes to Bologna"></svg>
+<div class="legend"><span>Regular</span><span>Disrupted</span><span>Backup</span><em>Simulated routes</em></div></div>
+<section class="timeline card"><div class="scrub"><button id="play" aria-label="Play replay">▶︎</button><b id="dayBadge"></b><input type="range" min="1" max="28" value="5" aria-label="Replay day" id="daySlider"><strong id="phase"></strong></div><div id="flow"></div></section>
+<div id="metrics"></div>
+<div class="card plot"><div class="heading"><h2>Inventory over time</h2><div class="keys"><span>Standard</span><span>Selected policy</span></div></div>
+<div id="chart"></div><div id="readout"></div></div>
+</div>
+<section class="card detail" id="policies" hidden></section>
+<section class="card detail" id="validation" hidden></section>
+<section class="card detail" id="methods" hidden>
+<small>MODEL NOTES &nbsp; / &nbsp; V1.0</small><h2>What is real here?</h2>
+<p>The included data come from <a href="https://doi.org/10.24432/C5BW33">D. Chen, Online Retail, UCI (2015)</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We aggregate positive-quantity, positive-price, non-cancelled lines whose trimmed description starts with “JUMBO BAG ”, “LUNCH BAG ”, “REGENCY ” or “PACK OF 72 ” across all countries. Missing days count as zero. Sales are a proxy for demand and may hide stockouts.</p>
+<h3>What is simulated?</h3><p>The Italian routes, outage, costs and capacities are hypothetical. Turin, Milan and Venice can ship 350, 550 and 300 units per day. Bologna opens with five days of historical mean sales. Each day, deliveries arrive, sales draw down stock and unmet demand is lost. After sales, suppliers replenish toward the target for next morning. A failed supplier stops dispatching during the outage. Genoa covers the residual gap up to the selected cap only on outage days. No orders leave on the last day.</p>
+<h3>How is the policy chosen?</h3><p>We draw 128 four-week demand paths by resampling the previous 12 complete weeks with replacement. Each cap faces the same draws. The lowest mean cost wins, with ties going to the smaller cap. We then replay the next 28 days separately. The demand adjustment applies to both sets. One replay cannot establish future savings.</p>
+<h3>What does cost include?</h3><p>€2.20 of lost contribution per missed unit, €0.02 per closing unit per day and the chosen express premium per unit dispatched. Regular unit costs are embedded in contribution. There is no reservation fee, terminal value or fixed overhead. Fill rate is units sold divided by requested units.</p>
+<h3>How are forecasts validated?</h3><p>Backtest uses ten non-overlapping 28-day test periods with rolling 84-day histories. The lab shows period 10. Weekday mean resamples historical weeks directly. Last week repeats the latest week. Boosted trees learn weekday and time splits from residuals. For both alternatives we shift sampled days by their forecast difference from the weekday mean, clipping below zero. The weekday median also shifts sampled paths but uses a different band. Its half-width is the 68th smallest absolute error across 84 leave-one-week-out weekday predictions. Other models use empirical P10 and P90. It can miss its 80% target.</p><p>WAPE divides summed absolute errors by total adjusted demand. Regret compares each decision with the cheapest of eight caps in hindsight. All models use the same initial stock per period. Product families run separately with identical hypothetical logistics.</p>
+<h3>Shared allocation</h3><p>Jumbo and Lunch share the regular network 60/40. A 50-unit grid enumerates every pair of emergency reservations within the daily budget. Fixed quotas stay idle when unused. The daily sharing comparison lends unused emergency quotas after both products place their orders. Each borrowed unit costs an extra €0.10. The reservation search scores fixed policies only. The two products resample the same weeks. A delayed dispatch arrives one day later for both products. Pending stock reduces the replenishment gap. Choose the weight on CVaR90, the mean of the worst 10% of combined simulated costs. The remaining weight goes to average cost. The plan stays fixed through each test period.</p><p>Map data © Natural Earth, public domain. Routes are schematic. This offline prototype has no live inventory connection.</p></section>
+</div>
+<footer>SupplyTwin &nbsp; / &nbsp; v1.0 <span><span id="sourceFoot">UCI Online Retail · four product families</span> &nbsp; / &nbsp; Simulated logistics</span></footer>
+</main>
+<script>const sales = [267, 572, 1405, 87, 302, 0, 37, 193, 231, 146, 722, 152, 0, 3, 100, 189, 9, 54, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 121, 1305, 693, 2027, 0, 280, 194, 127, 58, 718, 424, 0, 86, 282, 314, 611, 229, 316, 0, 225, 186, 977, 101, 206, 60, 0, 15, 162, 744, 812, 275, 291, 0, 215, 251, 235, 109, 44, 322, 0, 52, 1782, 136, 83, 284, 683, 0, 233, 420, 798, 192, 345, 358, 0, 35, 376, 517, 119, 150, 443, 0, 82, 1617, 510, 355, 337, 567, 0, 15, 219, 171, 287, 6029, 238, 0, 209, 528, 230, 920, 580, 1974, 0, 9, 938, 2561, 772, 573, 98, 0, 32, 599, 946, 260, 169, 293, 0, 68, 81, 398, 476, 965, 344, 0, 246, 349, 494, 539, 497, 0, 0, 0, 0, 379, 710, 225, 0, 0, 364, 0, 644, 249, 273, 463, 0, 591, 793, 1886, 1346, 1482, 1476, 0, 74, 904, 692, 992, 986, 1426, 0, 365, 1268, 647, 1590, 916, 667, 0, 69, 0, 334, 454, 1550, 209, 0, 1024, 686, 1161, 847, 465, 378, 0, 319, 614, 690, 1406, 677, 493, 0, 440, 1976, 892, 968, 475, 530, 0, 43, 692, 1447, 490, 1307, 353, 0, 66, 313, 1036, 952, 1729, 1607, 0, 42, 115, 384, 522, 363, 250, 0, 867, 583, 699, 1130, 668, 340, 0, 923, 787, 881, 1265, 958, 921, 0, 224, 1627, 407, 382, 3307, 724, 0, 154, 605, 2233, 1496, 2181, 249, 0, 194, 546, 435, 1423, 2354, 652, 0, 1043, 1164, 1015, 5596, 654, 401, 0, 138, 0, 628, 1298, 972, 777, 0, 243, 915, 611, 1516, 545, 397, 0, 564, 442, 2295, 305, 1494, 706, 0, 924, 1385, 1113, 2206, 1993, 1042, 0, 578, 409, 881, 1446, 2352, 646, 0, 55, 419, 576, 1826, 6362, 1755, 0, 190, 837, 1276, 575, 786, 554, 0, 53, 2205, 574, 407, 1168, 324, 0, 55, 1491, 885, 722, 1104, 1475, 0, 493, 570, 750, 960, 853, 398, 0, 987, 2394, 1412, 4971, 1708, 989, 0, 449, 3932, 1008, 1321, 1138, 518, 0, 485, 403, 848, 954, 1379, 632, 0, 291, 511, 1340, 1482, 1354, 2247, 0, 196];
+</script><script>const lunch = [297, 152, 271, 122, 145, 0, 117, 114, 251, 424, 215, 44, 0, 7, 34, 587, 20, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 217, 791, 124, 0, 200, 105, 259, 60, 350, 777, 0, 215, 50, 55, 277, 172, 263, 0, 33, 283, 356, 243, 208, 265, 0, 43, 513, 383, 133, 235, 170, 0, 24, 43, 121, 347, 84, 141, 0, 13, 241, 504, 172, 228, 357, 0, 66, 344, 305, 134, 191, 360, 0, 54, 202, 288, 35, 336, 213, 0, 52, 88, 355, 117, 262, 166, 0, 49, 382, 110, 35, 294, 72, 0, 226, 408, 259, 137, 214, 630, 0, 10, 790, 1411, 825, 344, 251, 0, 19, 334, 163, 308, 145, 364, 0, 108, 272, 1168, 431, 822, 327, 0, 76, 405, 279, 781, 418, 0, 0, 0, 0, 471, 438, 343, 0, 0, 115, 0, 434, 518, 436, 549, 0, 503, 991, 1330, 1053, 2182, 902, 0, 160, 765, 681, 377, 595, 876, 0, 361, 574, 385, 668, 833, 623, 0, 152, 0, 343, 302, 525, 335, 0, 605, 278, 690, 943, 448, 465, 0, 201, 261, 334, 862, 488, 634, 0, 1075, 541, 668, 333, 593, 764, 0, 63, 361, 1506, 58, 441, 418, 0, 301, 940, 451, 371, 589, 1350, 0, 71, 514, 346, 356, 412, 352, 0, 515, 394, 1560, 958, 993, 371, 0, 933, 623, 768, 842, 908, 546, 0, 323, 201, 1153, 487, 2003, 129, 0, 56, 462, 966, 756, 2445, 547, 0, 59, 495, 1033, 779, 1255, 290, 0, 373, 715, 1090, 578, 727, 349, 0, 251, 0, 232, 626, 417, 485, 0, 251, 789, 441, 950, 199, 332, 0, 390, 304, 660, 506, 995, 433, 0, 80, 1549, 327, 432, 509, 294, 0, 366, 38, 378, 482, 633, 445, 0, 83, 363, 466, 1126, 830, 229, 0, 89, 332, 563, 279, 304, 651, 0, 50, 256, 539, 246, 490, 244, 0, 73, 104, 544, 346, 678, 532, 0, 527, 250, 234, 623, 185, 496, 0, 1005, 496, 618, 1315, 864, 675, 0, 390, 949, 1029, 660, 513, 691, 0, 462, 432, 394, 1707, 603, 479, 0, 269, 606, 478, 756, 396, 346, 0, 128];
+</script><script>const regency = [156, 129, 65, 87, 362, 0, 53, 35, 74, 150, 63, 104, 0, 16, 84, 83, 1, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 26, 21, 85, 87, 0, 32, 53, 57, 33, 68, 187, 0, 9, 26, 27, 1, 15, 35, 0, 35, 57, 81, 18, 57, 15, 0, 3, 8, 17, 32, 65, 25, 0, 3, 11, 16, 5, 34, 56, 0, 19, 90, 150, 43, 52, 12, 0, 53, 74, 26, 34, 40, 26, 0, 4, 16, 10, 221, 72, 11, 0, 19, 38, 40, 51, 14, 49, 0, 0, 38, 22, 59, 65, 76, 0, 49, 43, 59, 83, 28, 57, 0, 59, 30, 60, 78, 125, 25, 0, 16, 60, 22, 59, 99, 13, 0, 29, 57, 45, 130, 95, 32, 0, 7, 28, 31, 89, 38, 0, 0, 0, 0, 41, 250, 61, 0, 0, 5, 0, 370, 55, 67, 55, 0, 44, 27, 465, 382, 552, 784, 0, 38, 443, 615, 1110, 491, 824, 0, 78, 178, 175, 510, 372, 242, 0, 331, 0, 200, 323, 227, 330, 0, 107, 152, 64, 155, 327, 202, 0, 5, 203, 321, 642, 330, 180, 0, 65, 73, 218, 131, 273, 104, 0, 62, 19, 45, 51, 4116, 111, 0, 29, 154, 140, 282, 108, 125, 0, 1, 178, 44, 41, 606, 88, 0, 125, 53, 450, 99, 232, 154, 0, 167, 29, 166, 20, 2677, 38, 0, 55, 25, 110, 360, 475, 242, 0, 23, 278, 55, 52, 151, 118, 0, 14, 89, 34, 167, 457, 31, 0, 143, 135, 67, 56, 181, 28, 0, 18, 0, 129, 91, 455, 68, 0, 36, 22, 384, 136, 35, 77, 0, 215, 293, 171, 168, 412, 224, 0, 20, 341, 32, 207, 208, 78, 0, 112, 68, 111, 170, 1072, 199, 0, 35, 101, 62, 759, 178, 17, 0, 96, 108, 120, 128, 363, 70, 0, 58, 401, 55, 137, 482, 179, 0, 31, 72, 54, 181, 81, 61, 0, 86, 155, 266, 23, 141, 128, 0, 104, 56, 55, 91, 136, 47, 0, 104, 53, 100, 107, 192, 241, 0, 42, 150, 42, 90, 151, 65, 0, 39, 44, 182, 84, 243, 83, 0, 50];
+</script><script>const pack = [199, 295, 207, 79, 555, 0, 7, 35, 257, 218, 168, 249, 0, 12, 1496, 427, 48, 97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, 48, 129, 222, 0, 24, 28, 169, 182, 79, 172, 0, 121, 26, 97, 1569, 2, 250, 0, 32, 292, 160, 171, 97, 17, 0, 4, 286, 180, 50, 186, 99, 0, 0, 51, 86, 55, 26, 139, 0, 28, 130, 157, 75, 109, 221, 0, 13, 52, 462, 86, 98, 104, 0, 100, 104, 144, 122, 50, 345, 0, 240, 99, 277, 112, 381, 71, 0, 2, 819, 123, 360, 28, 63, 0, 250, 111, 80, 152, 284, 80, 0, 28, 51, 898, 78, 148, 37, 0, 17, 321, 149, 195, 62, 76, 0, 50, 399, 122, 24, 289, 71, 0, 58, 208, 84, 2101, 51, 0, 0, 0, 0, 171, 53, 219, 0, 0, 24, 0, 347, 104, 170, 419, 0, 110, 115, 160, 76, 1266, 166, 0, 40, 157, 68, 217, 74, 29, 0, 136, 75, 148, 52, 24, 183, 0, 24, 0, 62, 54, 81, 123, 0, 164, 97, 183, 200, 106, 163, 0, 48, 3, 74, 628, 170, 191, 0, 293, 91, 37, 170, 113, 1, 0, 5, 60, 53, 35, 26, 49, 0, 1, 122, 861, 34, 588, 35, 0, 9, 55, 74, 55, 29, 75, 0, 171, 72, 208, 119, 2, 60, 0, 34, 271, 213, 49, 98, 144, 0, 539, 96, 40, 271, 223, 30, 0, 26, 103, 150, 36, 53, 74, 0, 7, 78, 57, 120, 2090, 120, 0, 37, 144, 168, 99, 120, 199, 0, 9, 0, 49, 37, 77, 383, 0, 132, 191, 318, 76, 177, 191, 0, 559, 26, 1435, 159, 101, 96, 0, 3, 652, 132, 234, 283, 133, 0, 14, 117, 115, 72, 200, 77, 0, 20, 50, 126, 97, 201, 265, 0, 12, 137, 90, 97, 219, 106, 0, 26, 398, 161, 100, 120, 82, 0, 30, 16, 91, 84, 212, 507, 0, 116, 123, 28, 220, 577, 125, 0, 196, 101, 72, 29, 79, 97, 0, 101, 191, 72, 104, 134, 141, 0, 111, 126, 105, 110, 1, 45, 0, 19, 86, 79, 362, 53, 122, 0, 54];
+</script><script>const geography = {"admin_0_countries": "M30.1,-9.1 28.0,-0.3 29.2,2.8 39.5,5.0 41.5,6.9 38.8,11.8 39.1,18.3 41.5,19.3 44.5,17.2 47.5,18.5 56.9,28.6 61.4,40.9 58.1,43.4 54.5,51.0 51.9,53.2 46.2,55.4 42.0,55.5 41.7,58.6 40.9,58.8 38.1,56.7 32.6,58.9 30.3,64.6 30.5,71.1 32.0,78.6 34.6,82.5 38.1,85.0 43.2,86.4 47.9,90.5 53.7,92.7 54.5,95.4 52.4,101.1 54.6,106.1 55.3,113.6 56.3,116.3 67.9,123.8 71.1,130.1 79.4,134.5 79.3,136.8 75.4,144.3 70.5,150.3 72.6,162.1 69.1,165.1 65.7,170.4 62.4,167.8 53.1,171.1 47.3,178.3 42.0,179.1 41.4,180.6 42.7,182.5 42.5,183.6 38.2,185.6 28.8,181.4 24.2,180.7 19.8,183.6 15.3,183.9 10.8,186.5 6.9,190.5 11.3,195.7 11.7,200.1 13.2,202.8 14.6,204.0 19.1,204.4 22.6,206.9 23.4,212.1 23.1,222.3 25.4,226.1 29.7,229.7 38.6,234.9 49.7,234.5 56.3,237.1 59.1,240.6 59.3,243.6 58.3,246.8 61.0,256.8 65.7,266.7 56.3,265.3 53.3,267.0 50.9,269.9 50.0,273.6 51.4,277.5 49.6,278.8 45.2,286.6 38.5,291.7 37.1,294.1 37.5,299.8 40.5,304.9 47.8,311.9 43.4,314.3 42.5,315.9 41.1,322.7 41.6,325.2 45.0,329.5 48.3,336.3 53.2,340.8 55.0,345.9 58.0,348.0 64.5,347.6 77.3,353.6 91.2,362.2 98.7,364.5 100.3,367.3 102.8,368.8 108.0,368.9 134.4,362.0 139.7,358.5 143.7,359.3 141.9,365.2 148.4,375.9 148.2,379.0 143.4,384.1 140.5,392.5 130.9,401.5 124.9,409.5 -6.5,409.5 -6.5,-9.1 30.1,-9.1M67.2,47.3 70.2,49.0 78.5,49.8 82.4,49.1 95.8,43.1 105.5,44.1 109.7,42.6 117.4,37.2 124.0,35.2 126.7,31.3 128.8,30.2 142.1,33.4 146.1,36.3 148.7,40.3 153.7,40.0 159.9,42.2 166.6,42.9 168.2,42.0 169.0,38.3 171.6,38.2 172.0,34.7 173.4,32.1 175.3,30.6 185.7,28.2 188.3,25.4 189.9,21.9 190.9,12.6 191.8,10.7 197.2,9.0 202.9,4.2 205.7,-1.7 205.0,-9.1 256.3,-9.1 266.7,4.9 276.6,9.9 278.9,10.0 282.6,7.4 285.6,10.1 293.7,11.0 297.0,15.2 295.0,19.5 291.3,23.9 288.3,30.4 292.5,31.2 301.7,36.9 307.1,48.5 307.3,51.7 305.5,58.9 310.6,57.4 318.8,59.9 323.0,54.9 326.2,48.8 326.7,45.7 325.2,42.7 319.9,40.6 316.0,33.8 316.2,32.4 320.5,28.6 318.2,22.2 318.8,20.1 326.2,16.1 327.6,12.1 327.9,5.7 330.3,2.2 339.7,-4.1 341.8,-9.1 903.5,-9.1 903.5,16.1 901.2,19.1 902.2,20.2 902.2,22.6 898.5,26.1 903.5,31.8 903.5,79.5 899.5,80.7 894.1,85.3 890.7,86.4 887.5,85.0 891.7,83.5 894.6,80.7 893.4,77.5 888.1,76.4 886.5,73.8 884.2,74.6 871.6,71.7 866.5,67.6 860.5,69.4 858.0,72.5 856.7,71.9 855.6,69.4 854.0,68.8 852.6,71.3 853.0,73.0 854.5,73.8 854.5,75.1 849.0,76.9 847.5,79.4 848.3,82.5 850.4,83.9 858.0,81.2 856.4,83.8 851.9,87.5 849.5,92.5 831.2,94.9 810.0,108.6 763.6,129.6 761.8,129.9 765.2,122.9 764.5,121.2 766.6,121.2 767.2,118.6 769.9,120.9 770.7,120.0 769.0,117.5 773.2,117.1 774.4,118.6 772.6,118.6 772.6,120.0 775.5,119.6 776.3,114.8 781.6,112.5 784.1,108.7 778.3,111.8 774.9,107.5 774.4,105.0 768.1,109.5 765.9,112.8 767.2,116.1 765.0,116.1 762.8,114.0 761.0,115.0 760.1,111.2 758.4,114.1 759.3,115.8 763.6,117.5 763.6,118.6 759.6,119.8 758.0,119.3 758.3,117.5 754.1,117.4 748.7,120.3 744.0,124.9 741.4,129.9 741.4,131.0 742.2,131.0 740.5,134.4 742.2,137.4 740.9,139.1 740.4,143.6 737.6,144.9 738.7,147.3 736.6,151.7 735.6,153.0 732.9,153.5 729.7,151.7 728.6,152.2 727.9,156.1 729.3,157.8 730.4,161.6 732.0,162.3 734.4,159.3 734.2,154.8 736.7,155.8 737.7,163.6 735.9,165.1 737.7,167.3 737.3,169.9 738.5,172.1 740.7,173.5 743.1,173.5 742.2,172.4 748.4,167.3 747.2,170.1 750.2,177.9 751.2,190.9 748.4,189.7 748.4,185.9 747.1,193.2 748.4,195.0 751.2,194.8 750.2,192.3 752.8,194.5 757.4,202.2 757.4,203.4 754.7,204.8 756.4,207.3 758.4,204.5 758.8,202.2 756.4,197.4 762.2,201.5 761.8,203.4 771.7,213.6 773.4,212.3 771.7,212.3 771.7,210.9 773.8,210.9 775.7,211.6 777.9,214.8 776.5,218.4 777.0,219.6 775.2,223.4 773.4,223.6 771.9,234.4 766.3,242.0 763.6,235.8 765.6,231.6 766.1,229.3 765.5,227.3 764.0,226.6 761.4,229.1 759.4,235.0 762.6,236.4 761.6,239.1 760.1,239.6 760.1,240.9 763.6,242.0 762.6,245.1 760.2,246.8 757.3,247.1 747.9,237.9 746.5,237.8 743.1,240.9 743.1,242.0 744.9,242.0 741.5,254.6 740.6,261.8 741.4,269.7 745.7,281.6 744.9,294.5 745.4,302.6 749.9,325.6 753.0,331.3 754.0,338.9 756.4,345.7 759.2,350.8 768.0,361.0 770.7,365.9 779.7,374.3 783.1,375.7 794.4,389.8 800.8,394.4 813.0,397.3 820.6,403.1 829.3,406.6 831.3,409.5 768.9,409.5 772.2,402.4 772.5,399.2 771.2,394.5 763.3,397.3 759.9,400.7 758.6,405.0 760.4,408.9 761.6,409.5 477.3,409.5 472.0,399.4 466.2,395.2 462.3,388.3 460.3,386.7 447.0,380.4 446.0,382.2 443.7,383.2 433.9,374.4 432.5,375.3 428.3,371.5 425.9,371.8 426.8,373.1 425.0,374.4 426.5,377.0 428.7,378.1 426.8,381.8 428.5,382.9 426.7,383.6 425.1,379.8 418.8,376.8 407.2,366.4 399.2,364.3 393.9,358.7 393.0,356.4 383.4,350.9 381.5,346.9 375.3,347.7 373.4,344.6 367.2,341.8 366.3,337.7 348.5,326.9 346.3,330.6 345.9,335.7 337.6,331.5 337.8,329.4 335.4,325.2 331.8,323.2 318.7,320.8 308.6,316.4 298.4,316.0 296.0,313.3 287.6,312.7 284.3,313.3 276.7,319.5 273.7,319.5 265.7,325.3 261.9,326.3 249.1,335.9 246.3,339.6 247.0,343.2 245.1,347.5 242.0,350.0 241.3,352.2 241.6,356.1 239.8,358.1 225.5,364.3 221.8,367.9 218.8,372.4 218.4,378.1 216.6,383.1 210.5,390.1 208.3,394.4 210.3,399.2 207.3,399.9 203.5,404.5 199.1,406.7 197.6,409.5 124.9,409.5 130.9,401.5 140.5,392.5 143.4,384.1 148.2,379.0 148.4,375.9 141.9,365.2 143.7,359.3 139.7,358.5 134.4,362.0 108.0,368.9 102.8,368.8 100.3,367.3 98.7,364.5 91.2,362.2 77.3,353.6 64.5,347.6 58.0,348.0 55.0,345.9 53.2,340.8 48.3,336.3 45.0,329.5 41.6,325.2 41.1,322.7 42.5,315.9 43.4,314.3 47.8,311.9 40.5,304.9 37.5,299.8 37.1,294.1 38.5,291.7 45.2,286.6 49.6,278.8 51.4,277.5 50.0,273.6 50.9,269.9 53.3,267.0 56.3,265.3 65.7,266.7 61.0,256.8 58.3,246.8 59.3,243.6 59.1,240.6 56.3,237.1 49.7,234.5 38.6,234.9 29.7,229.7 25.4,226.1 23.1,222.3 23.4,212.1 22.6,206.9 19.1,204.4 14.6,204.0 13.2,202.8 11.7,200.1 11.3,195.7 6.9,190.5 10.8,186.5 15.3,183.9 19.8,183.6 24.2,180.7 28.8,181.4 38.2,185.6 42.5,183.6 42.7,182.5 41.4,180.6 42.0,179.1 47.3,178.3 53.1,171.1 62.4,167.8 65.7,170.4 69.1,165.1 72.6,162.1 70.5,150.3 78.1,139.6 79.4,134.5 71.1,130.1 67.9,123.8 56.3,116.3 55.3,113.6 54.6,106.1 52.4,101.1 54.5,95.4 53.7,92.7 47.9,90.5 43.2,86.4 38.1,85.0 34.6,82.5 32.0,78.6 30.2,67.8 31.0,61.6 32.6,58.9 38.1,56.7 40.9,58.8 41.7,58.6 42.0,55.5 46.2,55.4 51.9,53.2 54.5,51.0 59.5,41.8 61.4,40.9 67.2,47.3M756.8,132.0 759.1,130.4 761.5,130.9 764.5,133.6 757.4,132.4 750.3,146.0 751.1,141.5 756.8,132.0M753.6,125.8 755.8,127.5 755.6,129.6 752.3,131.5 750.2,131.1 749.7,128.7 751.4,125.8 753.6,125.8M341.8,-9.1 339.7,-4.1 330.3,2.2 327.9,5.7 327.6,12.1 326.2,16.1 318.8,20.1 318.2,22.2 320.5,28.6 316.2,32.4 316.0,33.8 319.9,40.6 325.2,42.7 326.7,45.7 326.2,48.8 323.0,54.9 318.8,59.9 310.6,57.4 305.5,58.9 307.3,51.7 307.1,48.5 301.7,36.9 292.5,31.2 288.3,30.4 291.3,23.9 295.0,19.5 297.0,15.2 293.7,11.0 285.6,10.1 282.6,7.4 278.9,10.0 276.6,9.9 266.7,4.9 256.3,-9.1 341.8,-9.1M205.3,-8.4 205.7,-1.7 202.9,4.2 197.2,9.0 191.8,10.7 190.9,12.6 189.9,21.9 188.3,25.4 185.7,28.2 175.3,30.6 173.4,32.1 172.0,34.7 171.6,38.2 169.0,38.3 168.2,42.0 166.6,42.9 159.9,42.2 153.7,40.0 148.7,40.3 146.1,36.3 142.1,33.4 128.8,30.2 126.7,31.3 124.0,35.2 117.4,37.2 109.7,42.6 105.5,44.1 95.8,43.1 82.4,49.1 78.5,49.8 70.2,49.0 67.2,47.3 60.5,39.4 56.9,28.6 47.5,18.5 44.5,17.2 41.5,19.3 39.1,18.3 38.8,11.8 41.5,6.9 39.5,5.0 29.2,2.8 28.0,-0.3 30.1,-9.1 205.3,-8.4M903.5,31.8 898.5,26.1 902.2,22.6 902.2,20.2 901.2,19.1 903.5,16.1 903.5,31.8M760.4,408.9 758.6,405.0 759.9,400.7 763.3,397.3 771.2,394.5 772.5,399.2 772.2,402.4 768.9,409.5 760.4,408.9", "roads": "M-6.5,168.0 -0.5,174.2 7.5,176.7M147.5,213.8 138.5,205.4 128.0,199.0M73.2,183.1 87.3,182.3M325.2,114.9 325.6,119.8 324.0,127.8 325.5,132.4 339.1,140.0 351.0,141.6 352.3,139.8 353.2,123.6 350.7,118.2 350.4,114.8 355.1,110.0 364.4,104.8M548.9,125.0 558.8,127.9 562.3,130.1 563.5,134.0 562.7,138.7M549.9,125.4 544.1,129.2 540.8,130.0 531.1,128.1 524.1,128.3 503.5,122.0 490.6,116.6 485.8,115.8 482.1,116.8M564.5,271.4 561.5,269.1 504.6,246.3 484.1,232.8 458.6,229.2 448.0,224.7 425.3,207.0 404.0,183.9 352.2,140.3M244.9,337.0 241.8,334.2 228.1,329.9 209.0,327.7 201.1,321.6 189.0,323.4 183.4,320.1 174.4,318.3 169.7,315.8 164.9,306.4 160.0,290.2 157.2,285.4 157.0,280.6 159.4,272.4 156.8,258.5 157.7,242.6 157.3,235.4 154.5,224.2 147.5,213.8M308.9,308.0 311.4,311.5 317.8,314.7 342.9,321.6 361.7,330.3 387.1,347.0 410.6,350.4 428.4,355.1 433.6,359.0 440.5,369.3 446.6,375.2 468.3,387.5 478.2,395.2 479.7,397.2 484.3,409.5M283.2,310.9 266.9,318.5 259.8,325.2 247.2,334.7 239.2,346.3 221.7,358.2 216.6,367.1 210.3,375.5 203.5,393.3 200.4,398.2 194.0,404.2 183.7,409.5M331.8,137.6 329.2,143.2 321.5,168.0 320.4,180.4 318.6,187.1 316.2,192.8 299.4,222.5 294.8,233.3 292.0,243.3 291.9,246.9 293.7,251.7 313.2,275.6 314.8,279.6 314.7,283.0 309.6,299.4 308.9,308.0M309.0,309.1 302.9,309.5 293.5,312.0 283.2,312.4M319.1,-9.1 313.0,-2.4 310.7,2.6 308.8,15.4 309.0,22.6 310.1,29.6 312.4,36.0 318.1,44.1 317.4,49.1 313.7,51.0 315.5,53.0 322.7,55.5 324.6,63.5 324.4,69.8 320.8,78.0 318.3,90.2 323.8,115.5M20.7,195.0 21.5,197.4 23.4,198.4 28.9,199.3 38.7,196.7 42.6,193.3 44.7,186.2 47.3,182.2 51.7,178.8 54.1,178.1 73.2,183.1M87.3,182.3 105.2,184.8 115.6,194.6 128.0,199.0M324.2,115.1 309.0,117.1 284.6,124.1 260.1,121.7 241.0,122.5 219.0,126.3 208.3,132.0 178.9,167.3 175.1,169.4 163.8,172.7 152.4,179.4M128.0,199.0 128.1,195.6 130.9,192.7 137.4,187.8 152.7,179.5M7.5,176.7 12.8,177.6 17.5,181.0 20.7,195.0M592.8,-9.1 593.1,3.0 595.4,12.7M876.4,48.9 873.9,37.7 866.8,19.0 862.8,4.8 852.1,-9.1M879.3,48.5 903.5,56.5M562.2,138.1 580.3,137.9 590.4,132.3 611.5,134.9 616.3,134.2 620.9,132.2 645.5,115.8 652.3,114.3 692.1,130.9 707.8,133.8 726.0,126.7 739.5,114.7 749.9,108.3M749.9,108.3 769.4,98.0 801.6,73.5 810.1,69.1 868.0,53.9 879.5,47.4M562.2,409.5 569.2,406.7 574.2,406.3 579.1,407.3 582.1,409.5M602.9,409.5 607.0,396.4 607.9,383.3 604.5,356.6 604.3,345.9 605.6,341.2 611.1,333.2 614.3,318.7 613.9,306.6 610.9,300.6M703.6,133.7 701.5,140.0 698.9,143.7 687.7,148.7 684.1,153.3 681.8,159.5 680.7,166.4 681.2,173.7 683.4,183.9 683.1,190.3 680.9,194.5 659.4,216.6 653.6,224.0 651.7,230.2 651.3,243.2 649.8,250.3 646.6,256.7 638.5,268.6 631.6,282.8 627.5,294.6M609.3,299.8 614.0,295.5 617.2,294.5 631.5,297.0 634.2,299.4 636.6,303.5 640.4,306.0 670.2,319.3 679.8,322.2 689.0,328.6 708.8,337.8 765.6,371.7 780.6,386.9 793.7,396.9 804.2,400.2 823.3,409.5M610.9,300.6 574.0,282.8 567.6,277.6 564.5,271.4M40.1,42.7 38.9,40.4 33.1,41.1 14.3,37.4 12.1,33.2 10.6,24.6 8.0,18.9 2.7,14.6 -6.5,11.8M64.4,-9.1 72.0,1.2M72.0,1.2 78.1,1.9 82.8,0.1 95.7,-9.1M162.1,173.2 164.8,169.3 165.8,166.3 169.8,133.7M169.5,134.6 171.0,127.9 171.1,120.2 169.0,109.0 165.8,102.8 157.3,90.8 149.8,84.9 147.0,74.5 143.7,71.0 139.6,69.4 132.9,68.9 112.9,71.9 106.6,73.2 88.3,80.9 81.7,81.4 63.8,76.6 62.1,74.7 58.1,65.5 50.0,61.8M198.7,143.2 185.0,140.2 177.5,134.4 169.5,134.6M562.7,138.7 562.6,143.2 565.6,151.6 560.4,165.5 561.5,170.6 566.2,181.1 566.7,185.2 564.2,197.9 566.4,213.5 564.0,230.6 565.4,242.8 563.8,272.0M246.5,45.0 255.4,50.1 258.2,54.5 258.6,60.4 256.9,71.9 257.3,74.9 260.0,79.3 263.0,81.4 266.7,81.8 276.1,77.6 291.3,83.8 294.8,90.1 300.9,92.5 332.8,113.3M258.3,77.2 250.6,86.7 241.3,92.7 236.0,100.2 236.5,102.0 240.8,107.6 241.7,123.2 244.0,129.7 250.0,141.2 246.1,153.3 246.3,162.3M283.8,308.8 282.9,301.6 274.7,284.9 273.9,276.8 274.0,263.7 272.4,259.4 265.3,247.6 262.1,229.5 261.4,219.8 257.1,211.4 256.6,202.9 248.7,191.7 248.6,187.4 251.2,174.3 250.3,169.5 243.6,159.9 234.1,154.5 227.6,152.8 213.6,151.5 198.7,143.2M50.0,61.8 44.7,56.5 41.2,45.3 39.1,41.4M895.4,53.3 897.9,49.0 903.5,44.8M197.6,-9.1 204.2,-6.3 219.6,-8.4 223.8,-7.0 225.4,-4.3 226.2,-0.5 225.3,13.6 227.1,24.4 228.7,26.9 232.0,29.0 242.3,29.8 245.6,31.9 246.5,34.8 245.7,43.1 248.2,45.9M191.6,260.2 197.6,254.4 202.3,246.5 211.1,240.9 216.7,234.7 219.4,229.5 219.0,225.1M435.7,364.2 441.0,354.4 441.9,346.2 439.1,334.1 432.2,322.2 431.6,317.2 440.8,307.6 443.1,303.5 443.8,299.9 442.4,289.2 443.7,283.1 447.2,278.6 456.7,271.9 460.7,267.7 475.0,244.4 476.2,240.3 476.9,231.6M147.5,213.8 181.2,216.6 197.5,226.6 203.1,227.6 220.1,225.4M218.5,224.7 229.7,224.9 238.5,226.9 260.5,221.8M261.7,222.9 268.8,221.3 284.8,225.9 294.4,226.8 300.5,224.2 314.3,212.7 319.0,210.4 360.3,197.8 365.4,197.3 402.4,199.8 411.7,201.9 416.8,200.1M415.8,199.6 427.3,200.7 433.5,200.4 439.5,198.4 450.6,190.7 455.1,185.6 458.7,179.2 463.7,165.2 472.5,145.0 476.9,118.5M655.9,248.4 671.0,248.1 694.6,254.0 714.3,256.3 725.8,261.6 736.7,264.1M664.4,118.0 662.2,105.1 659.9,99.9 655.1,94.8 638.6,83.6 637.1,79.3 638.2,75.3M746.0,110.4 746.2,114.7 745.2,118.5 732.5,135.0 729.9,139.7 725.4,155.3 724.8,160.3 725.0,163.8 727.4,168.2 741.0,178.4 743.7,183.2 744.3,186.8 743.6,194.2 737.7,212.8 736.6,227.0 732.3,234.3 730.9,239.3 732.0,251.4 737.9,269.6 740.5,286.4 740.1,306.0 736.3,315.5M733.0,317.0 734.3,321.7 734.3,334.3 736.1,347.8 735.9,354.3M736.2,353.3 736.2,361.0 734.3,375.6 734.8,382.8 736.8,391.9 736.6,395.6 732.7,404.0 727.4,409.5M491.9,232.8 495.8,222.5 497.9,219.3 515.7,209.6 527.2,195.1 531.1,191.7 555.4,180.3 560.9,175.8 562.6,172.3M126.7,409.5 124.8,405.0 124.9,399.2 133.8,382.8 135.8,376.5 131.3,372.0 132.7,362.1 132.5,357.7 127.9,338.5 127.2,331.4 128.7,319.8 133.8,300.4 139.5,288.7 145.6,282.0 157.9,275.0M157.9,275.0 171.0,267.8M171.0,267.8 179.7,262.6 191.6,260.2M679.5,196.4 669.9,179.7 662.0,169.8 656.3,166.4 652.8,159.6 652.6,156.4 655.1,138.1 659.1,132.0 664.8,118.2M72.0,1.2 73.8,6.7 77.0,11.2 81.4,20.8 86.4,27.9 88.3,32.8 88.1,37.9 84.1,46.5 83.5,50.0M83.5,50.0 81.6,59.2 86.9,59.7 95.6,63.1 99.6,68.6 100.2,73.9M757.5,41.2 791.0,28.9 795.5,28.7 801.6,32.7 809.0,34.2 823.2,33.0M823.2,33.0 847.5,30.8 859.7,23.5 864.6,22.4M864.6,22.4 874.1,22.9 888.5,27.0 903.5,39.5M581.6,49.2 583.9,46.8 587.7,48.4 591.4,53.0 595.8,62.2 598.6,66.1 611.3,74.7 616.3,76.3 634.2,74.6 638.2,75.3M134.4,201.6 127.7,210.2 116.4,218.8 110.3,230.9 102.1,236.7M271.6,256.8 291.6,245.9M747.2,-5.3 751.3,3.9 752.6,10.7 751.5,15.7 746.2,22.8 746.2,28.2 750.0,37.4 754.7,42.9M754.7,42.9 764.3,46.7 780.6,38.4 789.9,37.3 800.0,39.1 809.7,46.1 815.7,54.4 821.8,66.1M755.6,45.7 749.7,56.8 747.4,64.8 747.2,72.2 750.4,92.0 746.3,112.5M340.2,126.9 335.3,131.4 331.8,137.6M236.9,96.8 229.3,98.3 220.3,104.6 212.6,107.2 186.0,105.4M302.2,66.5 314.2,63.7 326.4,63.5 352.0,67.6 363.5,70.7 373.0,74.9 383.6,73.9 387.1,76.2 394.5,85.9 398.4,89.2M364.5,5.8 361.6,10.6 360.0,16.6 359.4,23.3 359.8,31.4 361.1,35.9 370.1,49.4 370.8,53.7 369.3,56.2 360.1,62.6 352.5,76.4 350.5,83.2 349.0,92.4 349.3,100.1 350.5,105.4M-6.5,116.7 -4.0,118.2 -0.5,117.6 18.0,107.0 29.4,94.7 43.0,86.4 53.7,74.7 62.2,72.9M629.8,296.8 624.0,312.7 622.5,319.5 621.5,353.6 622.8,361.4 627.1,369.9 627.9,374.1 624.9,391.2 623.6,409.5M-6.5,398.9 0.1,405.0 4.8,407.2 8.8,406.4 17.2,402.3 25.4,396.9 31.5,396.2 42.2,401.7 65.5,404.0 79.3,403.4 82.9,405.7 84.9,409.5M459.0,179.4 471.6,181.6 479.4,180.3 487.8,180.4 498.6,185.1 508.8,186.3 540.5,181.2 548.3,181.6M495.6,118.5 505.7,111.8 512.1,99.5 525.3,88.2 545.9,65.1 549.6,59.0 554.3,48.2 563.2,37.9 573.4,22.2 578.4,17.2 584.0,13.6 591.6,10.8 595.4,10.7M650.0,247.9 661.6,250.1 672.3,256.6 681.6,266.5 693.1,282.2 712.5,294.6 722.9,306.9 733.6,317.0M577.8,139.2 579.7,154.5 580.0,165.8 581.0,169.3 583.8,174.2 590.8,182.1 593.5,187.1 594.4,190.5 594.5,197.7 593.3,205.3 584.1,235.8 575.6,258.7 571.9,264.6 564.6,269.6M565.2,176.2 572.5,175.2 600.4,175.5 605.9,173.7 615.0,172.8 624.4,166.6 634.0,164.3 708.2,170.1 716.4,168.6 724.4,163.2M595.4,12.2 600.5,12.2 604.1,13.7 612.5,23.4 617.1,25.5 622.7,24.5 634.7,18.4 641.3,16.7 654.7,18.9 664.1,23.6 668.8,28.2 678.0,33.7M678.0,33.7 668.3,47.3 667.3,53.1 671.4,60.2 682.0,69.1 681.9,71.8 676.9,75.8 676.6,78.9 686.1,108.6 687.7,126.4 688.8,127.0 688.0,142.5 689.3,145.1 691.6,146.2M736.2,315.5 731.9,318.0 712.2,318.8 695.3,323.2 688.2,323.4 683.9,324.7M127.2,330.3 115.1,329.5 106.2,336.0 103.2,336.9 89.8,335.6 80.1,336.0 62.6,327.6 47.1,312.7 39.2,307.2 33.8,305.3 30.4,305.5 27.6,307.3 22.8,316.7 17.4,320.1 10.2,320.7 -6.5,318.3M732.3,317.5 721.0,343.2 718.0,347.8 697.3,362.3 689.9,371.4 686.6,380.7 670.6,392.4 662.9,402.7 654.0,405.3 649.3,409.5M568.5,278.3 568.3,282.1 562.8,299.0 557.6,303.6 557.4,313.1 554.7,319.4 558.0,327.7 557.5,332.1 554.2,333.9 546.8,335.1 535.0,343.7 532.0,349.1 531.5,352.6 532.2,356.1 536.4,364.3 544.4,371.2 546.6,376.9 546.6,382.1 539.2,382.3 531.4,389.1 523.9,388.9 521.7,390.0 520.3,393.0 520.2,396.7 516.4,398.1 514.8,400.5 515.1,409.5M583.3,135.9 590.1,151.4 603.3,161.3 611.4,171.5M611.4,171.5 620.1,182.7 625.4,187.4 658.4,205.0 668.3,207.5M680.7,194.6 694.5,197.4 712.1,197.6 721.2,202.2 733.9,200.7 740.4,205.1M679.4,34.5 688.5,28.4M688.5,28.4 698.5,22.6 706.7,20.8M706.7,20.8 712.5,19.7 716.3,17.5 725.2,6.0 731.2,0.5 747.6,-5.3M744.5,-5.1 744.7,-9.1M419.2,-9.1 419.6,-0.6 417.3,8.3 414.3,13.8 406.8,24.0 406.3,29.3 407.5,37.5M407.5,37.5 406.9,51.5 409.1,60.5 407.4,64.7 402.2,69.6 400.9,72.0 398.7,88.8M445.8,195.7 439.6,217.4M147.7,194.1 151.2,194.5 156.1,196.9 179.1,216.4M64.6,181.6 64.0,177.1 58.5,171.8 54.2,165.0 49.1,162.1 46.1,157.5 41.4,155.7 35.7,158.5 33.7,160.8 33.0,163.2 33.2,168.6 31.9,170.5 21.0,172.3 7.5,176.7M-6.5,295.1 -3.1,292.5 -3.0,285.1 -1.9,281.3 0.7,278.1 6.6,274.1 8.4,269.0 7.7,263.3 1.8,247.5 1.7,242.6 3.3,236.3 6.3,231.2 10.2,227.4 14.7,224.9 28.0,221.0 32.4,217.3 35.6,211.3 39.5,196.2M294.8,59.9 292.0,64.9 290.6,70.9 291.5,83.9M377.7,-9.1 377.5,-5.4 375.6,-1.7 362.8,7.9M277.9,384.6 271.1,409.5M308.6,320.7 310.3,330.8 325.2,375.3 346.7,409.5M748.7,307.0 799.1,319.6 848.0,336.7 874.1,351.3 903.5,373.8M903.5,106.0 891.5,113.6 882.7,121.2 875.0,130.7 869.6,142.5 867.6,156.2 869.4,169.1 872.6,179.3 881.5,201.9 892.6,225.0 903.5,243.7M903.5,370.1 850.0,309.3 831.2,283.9 815.8,255.5 761.6,145.5 754.4,134.8M261.8,409.5 282.2,376.5 286.8,365.4 306.9,324.9 308.0,321.1M307.7,323.5 307.5,381.1 308.3,386.1 311.3,394.1 319.6,409.5M482.1,116.8 474.7,119.4 470.8,118.6 467.9,115.4 464.9,110.0 460.5,106.4 453.0,104.2 424.3,89.6 412.2,86.1 407.1,86.4 402.2,88.1 386.4,97.6 370.8,103.5 363.2,105.2M363.2,105.2 332.7,111.9 324.2,115.1M595.4,12.7 598.0,23.7 597.5,30.1 596.2,33.7 582.6,46.7 580.0,53.9 579.6,66.3 578.1,69.9 568.4,78.5 552.1,111.5 549.9,118.0 548.8,124.7M152.7,179.5 146.7,195.3 134.4,201.6M490.8,-5.8 491.6,-9.1M457.4,-2.6 459.4,-1.6 465.0,-4.5 466.6,-4.3 465.4,-0.7 466.3,0.1 485.6,-3.5 490.8,-5.8M371.8,-2.6 367.9,2.7M367.9,2.7 373.2,4.8 397.0,5.4 399.4,4.5 403.6,-3.4 406.3,-4.0 417.5,-3.5 439.1,-5.0 457.4,-2.6M68.1,10.7 66.8,6.5M490.2,10.8 489.5,8.1 490.0,5.1 493.2,-1.9 492.4,-4.3 490.8,-5.8M590.0,12.9 591.6,14.0 596.1,14.2M870.1,15.9 866.9,15.5 864.2,17.9M295.6,59.8 298.5,60.9M463.4,65.2 470.4,55.0 472.5,47.1 480.6,38.4 484.7,35.7 488.5,37.0 490.9,34.3 492.5,29.0 492.7,14.8 490.2,10.8M324.4,67.6 328.6,64.8M81.1,50.4 79.6,55.7 77.1,59.8 87.6,60.0 93.2,62.7 96.2,66.4 98.9,73.9M793.9,35.2 793.9,38.1 790.0,44.8 785.2,48.2 781.6,53.1 771.8,70.8 768.7,79.1M247.2,80.2 247.5,77.5 246.0,70.8 246.6,66.4 244.1,57.3 245.4,51.7 245.2,50.1 243.1,49.0 242.9,41.9M768.7,79.1 766.9,81.4 760.6,85.0 750.0,88.9M750.0,88.9 740.7,89.0M740.7,89.0 730.7,85.3 724.2,84.7 704.4,85.3 695.4,87.9 680.4,89.8M320.7,97.5 323.4,97.8M236.2,98.4 237.3,97.6 238.7,94.0 245.4,87.1 247.2,80.2M308.7,99.2 320.7,97.5M680.4,89.8 664.9,96.7 657.4,101.9M323.4,97.8 333.1,98.3 347.9,102.1M657.4,101.9 651.0,108.2M473.4,109.9 465.2,106.2 458.5,96.2 456.0,95.4 455.6,94.3 457.0,90.8 460.0,88.7 462.9,84.7 464.0,80.7 460.0,70.0 463.4,65.2M340.8,124.0 341.5,124.7M268.8,127.0 269.2,123.2M352.7,124.9 352.2,131.6M352.2,131.6 358.8,133.5 366.9,132.1M341.5,124.7 349.6,135.0M690.0,127.8 692.1,133.7 691.7,136.4M329.3,132.9 334.3,137.4M366.9,132.1 370.4,132.4 379.8,136.7 389.5,139.1M389.5,139.1 400.6,143.4 407.7,144.5M242.7,150.3 247.2,147.2 251.5,141.5 255.1,138.5 258.9,137.4 268.8,127.0M246.3,162.4 246.8,158.1 242.7,150.3M344.2,175.6 339.3,175.6 323.6,164.3M551.1,181.4 558.3,179.3M250.2,181.9 250.8,176.8 249.7,168.0 248.6,164.3 246.3,162.4M164.5,175.2 157.0,181.4 150.9,184.9M407.7,144.5 410.7,147.1 419.1,158.6 434.9,172.9 451.2,185.1 458.3,183.8M143.2,187.4 142.4,187.6M151.9,193.0 151.9,187.8 150.9,184.9M344.2,175.6 344.3,177.2 346.3,178.7 347.3,181.1 348.6,187.9 352.3,193.8M673.9,194.3 682.2,197.0M143.2,187.4 147.5,193.4 146.2,197.3M409.7,198.3 408.8,198.0M407.6,188.9 416.6,200.5M416.6,200.5 409.7,198.3M416.6,200.5 419.8,204.7 435.6,216.8M297.7,225.4 296.8,225.6M100.1,231.0 105.2,227.3 110.3,217.4 115.5,212.5 117.6,211.2 122.0,210.9 134.3,204.7M736.4,262.6 737.4,267.7M556.3,270.6 558.8,273.3M100.1,231.0 100.5,234.2 105.8,240.4 107.3,248.9 109.0,252.2 116.5,262.9 122.0,273.6M142.4,274.2 144.5,261.0 144.0,251.9 146.2,244.1 151.5,235.9 155.2,235.6M142.4,274.2 151.6,272.8 154.6,270.9 159.3,271.8M122.0,273.6 142.4,274.2M558.8,273.3 563.8,279.5M563.8,279.5 559.9,285.6 559.1,289.7 560.3,293.4 559.9,296.3M622.2,302.2 625.5,295.1M611.7,305.0 616.5,306.0 620.0,304.6 622.2,302.2M284.6,313.5 283.7,311.9 285.2,308.5M122.0,273.6 121.1,280.9 121.2,290.2 119.6,297.1 121.3,303.6 128.0,313.8M735.8,314.8 735.2,318.3M129.8,319.5 129.8,316.2 128.0,313.8M735.2,318.3 736.5,323.7M129.8,319.5 139.0,324.0 142.1,324.3 157.6,318.3 162.8,319.5 165.1,318.6 167.9,314.1M735.8,314.8 728.5,313.5 724.3,314.3 716.0,318.9 707.4,318.0 694.4,324.5 683.9,327.5M242.0,336.9 243.3,337.6 250.3,335.8M713.3,351.0 717.0,349.4 720.7,344.3M434.1,363.6 433.2,369.3 431.5,370.9 426.6,371.6M784.0,379.5 784.4,381.9 783.5,384.5 781.9,385.9M773.7,381.0 781.9,385.9M781.9,385.9 780.3,388.2 780.0,391.2 778.3,392.8 773.8,393.1 771.6,395.8 771.0,398.7 769.5,400.6 766.2,402.2 767.3,404.3", "rivers_lake_centerlines": "M43.3,62.7 52.0,60.9 72.1,73.6 88.5,76.6 93.4,73.9 97.9,73.0 111.6,73.7 118.7,72.5 121.8,70.1 123.8,71.1 127.9,69.9 133.7,71.8 141.1,71.2 143.2,72.7 146.0,84.4 153.7,89.1 159.6,97.3 165.5,101.7 166.9,104.4 167.9,115.4 169.2,117.4 174.7,121.3 176.5,124.4 177.7,132.2 181.7,142.0 182.9,150.0 181.5,152.3 193.2,170.5M17.1,223.5 9.3,230.4 4.0,238.3 2.9,243.9 3.2,251.8 6.9,267.4 5.6,271.7 -6.5,288.2M91.1,-9.1 83.9,-5.7 71.8,3.3 67.8,4.0 63.9,-1.4 62.8,-9.1M538.3,127.3 539.8,132.4 539.7,139.7 540.2,141.3 541.8,142.5 540.4,144.9 540.3,149.4 539.1,151.0 539.1,152.4 541.3,154.0 541.5,155.9 536.5,164.3 538.3,177.9 551.2,179.2 560.9,188.4 569.0,190.4 575.6,196.0M269.2,77.1 265.5,74.9 262.5,69.9 261.7,65.0 265.8,56.1 266.0,52.2 263.6,44.6 264.9,41.5 279.7,27.2 283.4,20.8 282.6,16.2 282.9,11.4 284.4,7.3 290.7,1.0 298.1,-3.9M320.1,-9.1 316.4,-7.1 298.1,-3.9M595.1,-9.1 589.1,-1.2 589.0,0.1 590.5,6.7 592.5,9.1 593.5,12.4 594.3,22.3 593.2,29.8 590.1,38.1 585.5,40.1 578.8,49.4 577.8,53.0 580.9,65.1 579.7,68.6 572.1,75.1 567.7,80.4 564.0,86.2 565.0,87.5 557.8,100.9 555.3,103.0 555.2,107.5 552.9,112.9 552.8,115.5 554.2,118.6 562.3,122.5 571.2,121.8 574.6,125.8 579.3,128.7 578.3,131.0 582.7,129.9 582.2,133.5 583.6,136.3 588.1,139.9 588.1,137.4 603.8,141.9 611.2,146.1 612.2,152.4 613.9,152.4 613.9,153.5 612.2,154.8 612.6,156.3 611.3,158.5 614.9,161.1 614.5,164.2 621.5,175.4 628.2,179.9 632.8,185.3 642.0,189.0 648.6,185.9 652.2,185.8 661.4,187.7 664.7,189.7 671.9,189.2 676.5,191.3 682.6,185.9 687.7,184.0 719.0,182.5 723.5,183.4 733.1,188.5 738.2,189.5 745.0,186.0 745.8,182.8 750.3,179.3M269.2,77.1 272.0,78.0 273.0,79.4 273.4,85.9 276.9,88.8 277.2,91.4 276.1,96.4 279.2,100.1 279.3,103.6 282.1,114.8 289.7,121.7 300.9,143.9 322.1,167.0 327.3,170.8 340.9,176.9 345.3,179.8 347.6,183.7M142.7,238.6 138.3,241.4 131.8,243.5 130.5,246.4 117.1,256.8 116.8,260.1 117.6,262.5 116.2,271.5 113.8,275.1 111.4,276.2 104.4,275.0 94.1,267.2 86.7,266.9 76.9,263.7 72.0,263.7M142.7,238.6 143.1,234.6 145.5,230.6 147.3,224.9 147.3,223.6 145.8,222.3 145.9,220.5 148.1,216.2 149.1,216.3 149.1,214.8 145.7,208.0 145.4,195.9 147.4,191.4 156.2,185.7 157.5,180.4 161.2,178.9 166.0,173.3 171.7,169.2 176.3,169.3 185.5,172.2 196.8,169.6 206.9,170.9 215.3,168.9 216.5,170.1 226.2,169.6 229.7,173.9 233.0,174.9 239.5,179.6 247.6,181.9 252.2,182.3 255.0,181.0 262.5,183.4 267.5,189.7 272.4,201.8 275.5,204.8 277.2,203.6 281.2,204.8 289.1,204.3 300.0,198.3 314.2,195.5 315.6,193.2 320.9,194.8 321.8,193.6 325.4,193.4 327.5,190.1 333.9,188.4 342.6,184.0 347.7,183.7 358.2,185.9 368.5,190.9 383.6,190.6 388.9,193.7 389.5,191.6 388.5,186.7 389.0,185.4 390.3,184.8 393.0,188.4 395.2,188.8 400.2,185.9 401.9,187.1 401.0,189.0 401.3,192.2 407.1,195.6 412.4,196.2 416.3,194.4 416.3,189.7 417.9,188.4 419.2,190.8 424.0,193.9 425.6,196.8 426.9,196.9 427.7,195.9 426.4,191.8 434.9,192.6 435.4,191.3 433.5,187.9 433.3,184.9 436.0,184.1 438.5,185.7 437.6,189.7 446.7,185.9 448.2,186.6 451.3,189.3 454.5,197.4 457.8,202.5 462.1,202.9 472.3,200.9 477.6,202.4 494.0,212.2 500.4,210.9 502.3,212.1 506.1,220.8 510.6,223.3 516.3,224.6 522.0,224.7 526.6,223.4 534.7,215.6 537.6,210.5 538.3,205.9 535.6,202.9 536.2,200.3 539.6,198.5 554.8,201.1 560.9,197.4 564.9,198.7 567.6,195.5 570.2,194.8 575.1,196.1 576.5,194.8 583.8,199.1 586.8,199.6 595.2,196.7 598.0,198.6 613.9,198.5 613.9,203.2 629.0,214.1 633.0,215.4 634.6,220.7 642.0,219.6 646.7,220.3 659.4,228.4 661.7,227.8 666.6,223.4 674.1,220.5 675.7,217.2 680.3,215.9 682.1,213.4 695.8,211.9 699.6,213.4 704.4,212.4 715.3,213.0 720.0,210.9 720.0,209.7 716.3,207.3 716.3,205.9 724.8,205.4 726.9,203.8 732.5,204.8 740.0,208.4 746.7,215.9 750.7,217.0 766.5,217.4 777.9,214.8", "lakes": "M298.7,-3.1 297.9,-0.8 285.5,10.5 284.9,15.7 286.4,24.1 284.4,28.3 272.8,37.3 267.5,43.9 267.1,48.7 269.3,55.1 269.3,58.8 268.2,61.1 263.2,64.7 262.6,66.7 263.6,69.8 269.2,77.3 268.1,77.9 265.7,76.5 262.1,71.5 259.8,65.3 262.2,60.3 263.2,54.2 262.1,51.0 256.2,45.9 252.6,38.6 254.0,37.7 261.3,39.7 268.5,35.5 281.3,20.3 281.3,17.9 279.5,12.5 280.9,7.2 283.8,3.5 291.9,-2.6 296.6,-4.0 298.7,-3.1M561.3,49.2 561.6,52.7 558.7,61.2 547.6,78.1 540.9,90.6 538.2,104.5 540.9,103.6 543.6,115.0 539.6,127.5 530.5,124.3 528.1,121.7 527.6,117.5 526.8,121.7 524.3,123.4 521.2,123.0 518.6,121.2 519.6,120.0 515.0,118.6 515.0,117.5 523.1,109.4 520.7,103.5 523.1,102.4 522.3,100.4 520.9,99.1 516.8,98.6 526.9,92.4 541.4,78.8 543.3,76.4 547.8,66.1 555.6,55.7 557.9,48.3 559.7,46.3 561.3,49.2"};
+</script><script>"use strict";
+const capacities = { Turin: 350, Milan: 550, Venice: 300 };
+const defaults = { site: "Milan", start: 5, days: 16, uplift: 20, premium: 55 };
+const limits = [0, 100, 200, 300, 400, 500, 600, 700];
+const sum = (a) => a.reduce((x, y) => x + y, 0);
+
+// Orders placed after close arrive before sales the following morning.
+function replay(demand, scenario, limit, target, costOnly = false) {
+  let stock = target,
+    regular = 0,
+    express = 0,
+    total = 0,
+    lost = 0,
+    backup = 0;
+  const rows = [];
+  const totalCapacity = sum(Object.values(capacities));
+  for (let i = 0; i < demand.length; i++) {
+    const raw = demand[i];
+    const day = i + 1;
+    const outage =
+      day >= scenario.start && day < scenario.start + scenario.days;
+    const units = Math.round((raw * (100 + scenario.uplift)) / 100);
+    const received = regular + express;
+    stock += received;
+    const sold = Math.min(stock, units);
+    stock -= sold;
+    const shortage = units - sold;
+    lost += shortage;
+    const gap = day === demand.length ? 0 : target - stock;
+    const capacity = totalCapacity - (outage ? capacities[scenario.site] : 0);
+    regular = Math.min(capacity, gap);
+    express = outage ? Math.min(limit, gap - regular) : 0;
+    backup += express;
+    // Incremental exposure in cents. Regular unit economics are in the lost margin.
+    const cents = 220 * shortage + 2 * stock + scenario.premium * express;
+    total += cents;
+    if (!costOnly)
+      rows.push({
+        day,
+        outage,
+        units,
+        received,
+        sold,
+        shortage,
+        stock,
+        regular,
+        express,
+        cents,
+      });
+  }
+  if (costOnly) return total / 100;
+  const volume = sum(rows.map((r) => r.units));
+  return {
+    rows,
+    lost,
+    backup,
+    cost: total / 100,
+    fill: volume ? 100 * (1 - lost / volume) : 100,
+  };
+}
+
+function sampleWeeks(history, count, seed = 7241) {
+  return Array.from({ length: count }, () => {
+    const path = [];
+    for (let week = 0; week < 4; week++) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const offset = 7 * Math.floor((seed / 2 ** 32) * (history.length / 7));
+      path.push(...history.slice(offset, offset + 7));
+    }
+    return path;
+  });
+}
+
+function analyze(series, scenario, paths) {
+  const history = series.slice(-112, -28);
+  const target = Math.round((5 * sum(history)) / history.length);
+  const trials = paths ?? sampleWeeks(history, 128);
+  const scores = limits.map((limit) => {
+    const costs = trials
+      .map((path) => replay(path, scenario, limit, target, true))
+      .sort((a, b) => a - b);
+    return {
+      limit,
+      mean: sum(costs) / costs.length,
+      p90: costs[Math.ceil(0.9 * costs.length) - 1],
+    };
+  });
+  const best = scores.reduce((a, b) => (b.mean < a.mean ? b : a));
+  const unseen = series.slice(-28);
+  const base = replay(unseen, scenario, 0, target);
+  const plan = replay(unseen, scenario, best.limit, target);
+  const normal = replay(unseen, { ...scenario, days: 0 }, 0, target);
+  return { target, scores, best, base, plan, normal };
+}
+if (typeof module !== "undefined")
+  module.exports = {
+    analyze,
+    replay,
+    defaults,
+    capacities,
+    limits,
+    sampleWeeks,
+  };
+</script><script>"use strict";
+const models = ["Weekday mean", "Last week", "Boosted trees", "Weekday median"];
+const engine =
+  typeof module === "undefined"
+    ? { analyze, replay, sampleWeeks, limits }
+    : require("./engine.js");
+const avg = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
+
+// Fit shallow least-squares trees to residuals. Candidate splits are weekday
+// membership and time thresholds, both available before the forecast origin.
+function boosted(history) {
+  const idx = history.map((_, i) => i);
+  const splits = [
+    ...idx.slice(0, 7).map((d) => (i) => i % 7 === d),
+    ...idx.filter((i) => i > 0 && i % 7 === 0).map((t) => (i) => i < t),
+  ];
+  const initial = avg(history);
+  const fit = history.map(() => initial);
+  const predict = Array(7).fill(initial);
+  for (let round = 0; round < 24; round++) {
+    const residual = history.map((v, i) => v - fit[i]);
+    function tree(rows, depth) {
+      const mean = avg(rows.map((i) => residual[i]));
+      let gain = 0,
+        best;
+      if (depth > 0)
+        for (const test of splits) {
+          let n = 0,
+            s = 0;
+          for (const i of rows)
+            if (test(i)) {
+              n++;
+              s += residual[i];
+            }
+          if (n < 4 || rows.length - n < 4) continue;
+          const improvement =
+            (s - n * mean) ** 2 * (1 / n + 1 / (rows.length - n));
+          if (improvement > gain + 1e-8) {
+            gain = improvement;
+            best = test;
+          }
+        }
+      if (!best) return () => mean;
+      const left = tree(rows.filter(best), depth - 1);
+      const right = tree(
+        rows.filter((i) => !best(i)),
+        depth - 1,
+      );
+      return (i) => (best(i) ? left(i) : right(i));
+    }
+    const step = tree(idx, 2);
+    idx.forEach((i) => (fit[i] += 0.12 * step(i)));
+    predict.forEach(
+      (v, i) => (predict[i] = v + 0.12 * step(history.length + i)),
+    );
+  }
+  return predict.map((x) => Math.max(0, x));
+}
+
+function median(values) {
+  const sorted = [...values].sort((a, b) => a - b);
+  return (
+    (sorted[Math.floor((sorted.length - 1) / 2)] +
+      sorted[Math.floor(sorted.length / 2)]) /
+    2
+  );
+}
+// Each calibration error excludes the corresponding historical week.
+function robustWeek(history) {
+  const groups = Array.from({ length: 7 }, (_, d) =>
+    history.filter((_, i) => i % 7 === d),
+  );
+  const errors = groups
+    .flatMap((xs) =>
+      xs.map((v, k) => Math.abs(v - median(xs.filter((_, j) => j !== k)))),
+    )
+    .sort((a, b) => a - b);
+  return {
+    profile: groups.map(median),
+    radius: errors[Math.ceil(0.8 * (errors.length + 1)) - 1],
+  };
+}
+function prepare(series, end, seed = 7241) {
+  const history = series.slice(end - 112, end - 28);
+  if (history.length !== 84 || end > series.length || end < 112)
+    throw Error("Incomplete window");
+  const baseline = history
+    .slice(0, 7)
+    .map((_, d) => avg(history.filter((v, i) => i % 7 === d)));
+  const draws = engine.sampleWeeks(history, 128, seed);
+  const { profile, radius } = robustWeek(history);
+  const forecasts = [
+    baseline,
+    history.slice(-7),
+    boosted(history),
+    profile,
+  ].map((week, m) => {
+    const point = Array.from({ length: 28 }, (_, i) => week[i % 7]);
+    const trials =
+      m === 0
+        ? draws
+        : draws.map((path) =>
+            path.map((v, i) => Math.max(0, v + point[i] - baseline[i % 7])),
+          );
+    const intervals = point.map((_, i) => {
+      if (m === 3) return [Math.max(0, point[i] - radius), point[i] + radius];
+      const sorted = trials.map((p) => p[i]).sort((a, b) => a - b);
+      return [sorted[12], sorted[115]];
+    });
+    return { point, trials, intervals };
+  });
+  return { end, series: series.slice(end - 112, end), forecasts };
+}
+
+function backtest(windows, scenario) {
+  return models.map((name, m) => {
+    const folds = windows.map(({ end, series, forecasts }) => {
+      const { point, trials, intervals } = forecasts[m];
+      const { plan, base, best, target } = engine.analyze(
+        series,
+        scenario,
+        trials,
+      );
+      const scale = (x) => Math.round((x * (100 + scenario.uplift)) / 100);
+      const actual = series.slice(-28).map(scale);
+      const predicted = point.map(scale);
+      const band = intervals.map((pair) => pair.map(scale));
+      const error = actual.reduce(
+        (s, v, i) => s + Math.abs(v - predicted[i]),
+        0,
+      );
+      const hits = actual.filter(
+        (v, i) => v >= band[i][0] && v <= band[i][1],
+      ).length;
+      const volume = actual.reduce((a, b) => a + b, 0);
+      const oracle = Math.min(
+        ...engine.limits.map(
+          (cap) => engine.replay(series.slice(-28), scenario, cap, target).cost,
+        ),
+      );
+      return {
+        end,
+        actual,
+        predicted,
+        band,
+        error,
+        hits,
+        width: avg(band.map(([lo, hi]) => hi - lo)),
+        intervalScore: avg(
+          band.map(
+            ([lo, hi], i) =>
+              hi - lo + 10 * Math.max(0, lo - actual[i], actual[i] - hi),
+          ),
+        ),
+        volume,
+        cap: best.limit,
+        cost: plan.cost,
+        standard: base.cost,
+        oracle,
+        regret: plan.cost - oracle,
+        fill: plan.fill,
+      };
+    });
+    const mean = (k) => avg(folds.map((f) => f[k]));
+    return {
+      name,
+      folds,
+      wape: (100 * mean("error")) / mean("volume"),
+      width: mean("width"),
+      intervalScore: mean("intervalScore"),
+      coverage: (100 * mean("hits")) / 28,
+      cost: mean("cost"),
+      regret: mean("regret"),
+      saving: mean("standard") - mean("cost"),
+      losses: folds.filter((f) => f.cost > f.standard).length,
+    };
+  });
+}
+if (typeof module !== "undefined")
+  module.exports = { models, prepare, backtest, boosted };
+</script><script>"use strict";
+const jointCapacity =
+  typeof module === "undefined" ? capacities : require("./engine").capacities;
+const jointDefaults = { budget: 400, risk: 0, delay: 0 };
+
+// Fixed regular quotas and separate inventory allow caching each product/cap.
+// Samples stay paired until the combined cost distribution is scored.
+function lane(path, scenario, product, cap, target, ledger = false) {
+  const share = product === 0 ? 0.6 : 0.4;
+  const arrivals = Array(31).fill(0),
+    rows = [];
+  let stock = target,
+    outstanding = 0,
+    cost = 0,
+    lost = 0,
+    volume = 0;
+  for (let day = 1; day <= 28; day++) {
+    const received = arrivals[day];
+    outstanding -= received;
+    stock += received;
+    const demand = Math.round((path[day - 1] * (100 + scenario.uplift)) / 100);
+    const sold = Math.min(demand, stock);
+    stock -= sold;
+    const missed = demand - sold;
+    volume += demand;
+    lost += missed;
+    const down = day >= scenario.start && day < scenario.start + scenario.days;
+    const gap = day === 28 ? 0 : target - stock - outstanding;
+    const regular = Math.min(
+      gap,
+      Math.round((1200 - (down ? jointCapacity[scenario.site] : 0)) * share),
+    );
+    const express = down ? Math.min(cap, gap - regular) : 0;
+    const due = day + (day === scenario.delay ? 2 : 1);
+    arrivals[due] += regular + express;
+    outstanding += regular + express;
+    const cents = missed * 220 + 2 * stock + scenario.premium * express;
+    cost += cents;
+    if (ledger)
+      rows.push({
+        product,
+        day,
+        target,
+        cap,
+        received,
+        demand,
+        sold,
+        missed,
+        stock,
+        regular,
+        express,
+        due,
+        outstanding,
+        cents,
+      });
+  }
+  return ledger
+    ? {
+        cost: cost / 100,
+        rows,
+        volume,
+        lost,
+        fill: volume ? 100 * (1 - lost / volume) : 100,
+      }
+    : cost;
+}
+function tailMean(sortedDescending) {
+  const mass = sortedDescending.length / 10;
+  const whole = Math.floor(mass);
+  return (
+    (sortedDescending.slice(0, whole).reduce((a, b) => a + b, 0) +
+      (mass - whole) * sortedDescending[whole]) /
+    mass
+  );
+}
+function solveJoint(pair, scenario, model = 0) {
+  const { budget, risk, delay } = scenario;
+  if (
+    !Number.isInteger(budget) ||
+    budget % 100 ||
+    budget < 0 ||
+    budget > 800 ||
+    !(risk >= 0 && risk <= 100) ||
+    !Number.isInteger(delay) ||
+    delay < 0 ||
+    delay > 26 ||
+    pair[0].end !== pair[1].end
+  )
+    throw Error("Invalid joint scenario");
+  const targets = pair.map((w) =>
+    Math.round((5 * w.series.slice(0, 84).reduce((a, b) => a + b, 0)) / 84),
+  );
+  const grid = Array.from({ length: budget / 50 + 1 }, (_, i) => 50 * i);
+  const simulations = pair.map((w, p) =>
+    grid.map((cap) =>
+      w.forecasts[model].trials.map((path) =>
+        lane(path, scenario, p, cap, targets[p]),
+      ),
+    ),
+  );
+  const scores = [];
+  for (const a of grid)
+    for (const b of grid) {
+      if (a + b > budget) continue;
+      const costs = simulations[0][a / 50]
+        .map((v, i) => v + simulations[1][b / 50][i])
+        .sort((x, y) => y - x);
+      const mean = costs.reduce((x, y) => x + y, 0) / costs.length / 100;
+      const tail = tailMean(costs) / 100;
+      scores.push({
+        a,
+        b,
+        mean,
+        tail,
+        score: mean * (1 - risk / 100) + (tail * risk) / 100,
+      });
+    }
+  const best = scores.reduce((x, y) =>
+    y.score < x.score || (y.score === x.score && y.a + y.b < x.a + x.b) ? y : x,
+  );
+  const equal = scores.find((s) => s.a === budget / 2 && s.b === budget / 2);
+  const zero = scores[0];
+  // Replay only after the decision has been fixed.
+  const held = pair.map((w, p) =>
+    grid.map((cap) =>
+      lane(w.series.slice(-28), scenario, p, cap, targets[p], true),
+    ),
+  );
+  for (const s of scores) {
+    const l = held[0][s.a / 50],
+      r = held[1][s.b / 50];
+    s.realized = (Math.round(l.cost * 100) + Math.round(r.cost * 100)) / 100;
+    s.fill =
+      l.volume + r.volume
+        ? 100 * (1 - (l.lost + r.lost) / (l.volume + r.volume))
+        : 100;
+  }
+  return {
+    best,
+    equal,
+    zero,
+    scores,
+    targets,
+    oracle: Math.min(...scores.map((s) => s.realized)),
+    lanes: [held[0][best.a / 50], held[1][best.b / 50]],
+  };
+}
+if (typeof module !== "undefined")
+  module.exports = { solveJoint, lane, tailMean, jointDefaults };
+</script><script>"use strict";
+// Two simultaneous decisions per day. Neither lane can borrow a unit that
+// the donor needs. Only previously reserved capacity is transferable.
+const shareCapacity =
+  typeof module === "undefined" ? capacities : require("./engine").capacities;
+function shareReplay(paths, settings, caps, targets, fee = 10) {
+  const lanes = targets.map((target, product) => ({
+    product,
+    target,
+    stock: target,
+    pending: 0,
+    arrivals: Array(31).fill(0),
+    rows: [],
+  }));
+  let volume = 0,
+    lost = 0,
+    cost = 0,
+    transfers = 0;
+  for (let day = 1; day <= 28; day++) {
+    const outage =
+      day >= settings.start && day < settings.start + settings.days;
+    const regularCap = 1200 - (outage ? shareCapacity[settings.site] : 0);
+    const orders = lanes.map((l, i) => {
+      const received = l.arrivals[day];
+      l.pending -= received;
+      l.stock += received;
+      const demand = Math.round(
+        (paths[i][day - 1] * (100 + settings.uplift)) / 100,
+      );
+      const sold = Math.min(demand, l.stock);
+      l.stock -= sold;
+      const gap = day === 28 ? 0 : l.target - l.stock - l.pending;
+      const regular = Math.min(gap, (regularCap * (i === 0 ? 3 : 2)) / 5);
+      const request = outage ? gap - regular : 0;
+      const own = Math.min(request, caps[i]);
+      return {
+        received,
+        demand,
+        sold,
+        regular,
+        own,
+        need: request - own,
+        idle: caps[i] - own,
+      };
+    });
+    lanes.forEach((l, i) => {
+      const { received, demand, sold, regular, own, need } = orders[i];
+      const borrowed = Math.min(need, orders[1 - i].idle);
+      const express = own + borrowed;
+      const due = day + (settings.delay === day ? 2 : 1);
+      const missed = demand - sold;
+      l.pending += regular + express;
+      l.arrivals[due] += regular + express;
+      const cents =
+        missed * 220 +
+        l.stock * 2 +
+        express * settings.premium +
+        borrowed * fee;
+      transfers += borrowed;
+      volume += demand;
+      lost += missed;
+      cost += cents;
+      l.rows.push({
+        product: i,
+        day,
+        target: l.target,
+        cap: caps[i],
+        received,
+        demand,
+        sold,
+        missed,
+        stock: l.stock,
+        regular,
+        express,
+        due,
+        outstanding: l.pending,
+        cents,
+        borrowed,
+      });
+    });
+  }
+  return {
+    lanes,
+    transfers,
+    cost: cost / 100,
+    fill: volume ? 100 * (1 - lost / volume) : 100,
+    lost,
+  };
+}
+function borrow(pair, settings, run, fee = 10) {
+  return shareReplay(
+    pair.map((p) => p.series.slice(-28)),
+    settings,
+    [run.best.a, run.best.b],
+    run.targets,
+    fee,
+  );
+}
+if (typeof module !== "undefined") module.exports = { shareReplay, borrow };
+
+function ledgerRows(shared, meta) {
+  return shared.lanes.flatMap((lane, p) =>
+    lane.rows.map((row) => ({
+      ...meta,
+      ...row,
+      product: p ? "Lunch" : "Jumbo",
+    })),
+  );
+}
+if (typeof module !== "undefined") module.exports.ledgerRows = ledgerRows;
+</script><script>"use strict";
+function parseDemand(text) {
+  const lines = text
+    .replace(/^\uFEFF/, "")
+    .trim()
+    .split(/\r?\n/);
+  if (lines.shift() !== "date,jumbo,lunch" || lines.length !== 364)
+    throw Error("Use date,jumbo,lunch followed by exactly 364 daily rows.");
+  const pair = [[], []];
+  let start;
+  for (const [i, line] of lines.entries()) {
+    if (!/^\d{4}-\d{2}-\d{2},\d{1,6},\d{1,6}$/.test(line))
+      throw Error(
+        "Invalid date or quantities at row " +
+          (i + 2) +
+          ". Use integers from 0 to 999999.",
+      );
+    const [day, a, b] = line.split(",");
+    if (i === 0) {
+      start = Date.parse(day + "T00:00:00Z");
+      if (new Date(start).getUTCDay() !== 1)
+        throw Error("Start on a Monday in ISO format.");
+    }
+    if (new Date(start + i * 86400000).toISOString().slice(0, 10) !== day)
+      throw Error("Expected consecutive dates at row " + (i + 2) + ".");
+    pair[0].push(+a);
+    pair[1].push(+b);
+  }
+  for (const values of pair)
+    for (let i = 0; i < 364; i += 28) {
+      if (values.slice(i, i + 28).reduce((a, b) => a + b, 0) < 10)
+        throw Error(
+          "Each 28-day block needs at least 10 units per product for this model.",
+        );
+    }
+  return { start, pair };
+}
+if (typeof module !== "undefined") module.exports = { parseDemand };
+</script><script>"use strict";
+let jointFold = 9,
+  jointWindows;
+function setupAllocation() {
+  for (const [key, values, format] of [
+    [
+      "budget",
+      Array.from({ length: 9 }, (_, i) => i * 100),
+      (n) => n + " units",
+    ],
+    ["risk", [0, 25, 50, 75, 100], (n) => n + "%"],
+    [
+      "delay",
+      Array.from({ length: 27 }, (_, i) => i),
+      (n) => (n ? "Day " + n : "None"),
+    ],
+  ]) {
+    for (const n of values) $(key).add(new Option(format(n), n));
+    $(key).onchange = drawAllocation;
+  }
+  resetAllocation();
+}
+function resetAllocation() {
+  jointFold = 9;
+  for (const [key, v] of Object.entries(jointDefaults)) $(key).value = v;
+}
+function drawAllocation() {
+  jointWindows ??= Array.from({ length: 10 }, (_, i) =>
+    activePair().map((s) => prepare(s, 112 + 28 * i)),
+  );
+  const settings = {
+    ...state,
+    budget: +$("budget").value,
+    risk: +$("risk").value,
+    delay: +$("delay").value,
+  };
+  const runs = jointWindows.map((pair) =>
+    solveJoint(pair, settings, $("model").selectedIndex),
+  );
+  const adaptive = runs.map((r, i) => borrow(jointWindows[i], settings, r));
+  const shared = adaptive[jointFold];
+  const gains = runs.map(
+    (r, i) => Math.round((r.best.realized - adaptive[i].cost) * 100) / 100,
+  );
+  const changes = gains.filter((d) => d !== 0);
+  const vsEqual = avg(
+    runs.map(
+      (r, i) => Math.round((r.equal.realized - adaptive[i].cost) * 100) / 100,
+    ),
+  );
+  const delta = gains[jointFold];
+  const precise = (value) =>
+    value.toLocaleString("en-IE", { style: "currency", currency: "EUR" });
+  const differences = runs.map(
+    (r) => Math.round((r.equal.realized - r.best.realized) * 100) / 100,
+  );
+  const average = avg(differences);
+  const wins = differences.filter((d) => d > 0).length,
+    losses = differences.filter((d) => d < 0).length;
+  const { best, equal, zero, scores, lanes, oracle } = runs[jointFold];
+  const n = settings.budget / 50 + 1;
+  const max = Math.max(...scores.map((s) => s.score));
+  const dateOffset = 84 + 28 * jointFold;
+  const gain = differences[jointFold];
+  $("joint").innerHTML = `<article class="card jointTop">
+  <div class="heading"><small>JOINT REPLAY · 10 PERIODS</small><button id="allPlans">↓ Plans CSV</button></div>
+  <h2>${money(Math.abs(average))} ${average >= 0 ? "saved" : "extra"} per period vs equal split</h2>
+  <p>${wins} wins · ${losses} losses · ${10 - wins - losses} ties. Select a period to inspect its decision.</p>
+  <div class="folds">${differences.map((d, i) => `<button data-jointfold="${i}" title="${money(d)} vs equal" aria-pressed="${i === jointFold}" class="${d > 0 ? "gain" : d < 0 ? "loss" : "tie"}">${i + 1}</button>`).join("")}</div></article>
+  <article class="card jointTop sharing"><div class="heading"><small>DAILY SHARING · PERIOD ${jointFold + 1}</small><button id="sharedLedger">↓ Sharing CSV</button></div>
+  <h2>${shared.transfers ? num(shared.transfers) + " units borrowed" : "No capacity borrowed"}</h2>
+  <p>${delta === 0 ? "No cost change" : precise(Math.abs(delta)) + (delta > 0 ? " saved" : " extra")} vs the selected fixed plan. Borrowed units carry a €0.10 surcharge.</p>
+  <div class="sharebars">${gains.map((v, i) => `<button data-period="${i}" aria-pressed="${i === jointFold}" aria-label="Period ${i + 1}, savings ${precise(v)}" title="Period ${i + 1} · ${precise(v)}"><i class="${v < 0 ? "negative" : ""}" style="height:${Math.max(2, (Math.abs(v) * 44) / Math.max(1, ...gains.map(Math.abs)))}%;background:${v === 0 ? "#99a8b7" : v < 0 ? "#ce533d" : "#009b7d"}"></i><span>${i + 1}</span></button>`).join("")}</div>
+  <p class="note">Savings vs fixed by period · ${gains.filter((d) => d > 0).length} wins, ${gains.filter((d) => d < 0).length} losses, ${10 - changes.length} ties. Average ${precise(avg(gains))} vs fixed, ${precise(vsEqual)} vs equal.</p>
+  <table><thead><tr><th>Plan</th><th>Fill</th><th>Cost</th></tr></thead><tbody><tr><td>Selected fixed</td><td>${best.fill.toFixed(2)}%</td><td>${precise(best.realized)}</td></tr><tr><td>Daily sharing</td><td>${shared.fill.toFixed(2)}%</td><td>${precise(shared.cost)}</td></tr><tr><td>Equal split</td><td>${equal.fill.toFixed(2)}%</td><td>${precise(equal.realized)}</td></tr></tbody></table>
+  <p class="note">After both orders, each product may use the other’s idle emergency reservation. Unreserved units stay idle. This comparison uses the same fixed caps.</p></article>
+  <article class="matrix">
+    <div class="heading"><small>PERIOD ${jointFold + 1} · ${stamp(dateOffset, true)} – ${stamp(dateOffset + 27, true)}</small><span>${scores.length} plans</span></div>
+    <div class="split">
+      <div><h2>Reservation map</h2><p>Lunch ↑ &nbsp; / &nbsp; Jumbo → &nbsp; · &nbsp; units per day</p>
+      <div class="cells" style="--n:${n}">${scores
+        .map((s, i) => {
+          const strength = (max - s.score) / (max - best.score || 1);
+          const title = `Jumbo ${s.a}, Lunch ${s.b}, score ${money(s.score)}`;
+          return `<button data-cell="${i}" style="grid-column:${1 + s.a / 50};grid-row:${n - s.b / 50};background:hsl(${210 - 44 * strength} 62% ${24 + 32 * strength}%)" class="${s === best ? "chosen" : ""}" aria-label="${title}" title="${title}">${s === best ? "★" : s === equal ? "=" : ""}</button>`;
+        })
+        .join("")}</div>
+      <p>★ Selected &nbsp; = Equal &nbsp; · &nbsp; Brighter costs less</p></div>
+      <div><small>SELECTED DAILY CAPS</small><div class="numbers"><b>${best.a}<span>Jumbo</span></b><b>${best.b}<span>Lunch</span></b><b>${settings.budget - best.a - best.b}<span>Unused</span></b></div>
+      <div class="reserve"><i style="width:${(100 * best.a) / (settings.budget || 1)}%"></i><i style="width:${(100 * best.b) / (settings.budget || 1)}%"></i></div>
+      <select id="planList" aria-label="Inspect reservation pair">${scores.map((s, i) => `<option value="${i}">Jumbo ${s.a} / Lunch ${s.b}</option>`).join("")}</select><div id="inspect"></div><p>Choose any tile to inspect its simulated costs. The star stays on the optimizer’s choice.</p></div>
+    </div></article>
+  <article class="card detail"><div class="heading"><h2>Fixed reservations</h2><button id="jointLedger">↓ Ledger CSV</button></div>
+    <p>${money(Math.abs(gain))} ${gain >= 0 ? "saved" : "extra"} against equal split in period ${jointFold + 1}. Best fixed plan in hindsight was ${money(oracle)}.</p>
+    <table><thead><tr><th>Plan</th><th>Jumbo / Lunch</th><th>Fill</th><th>Cost</th></tr></thead><tbody>
+    ${[best, equal, zero].map((s, i) => `<tr class="${i === 0 ? "win" : ""}"><td>${["Selected", "Equal split", "No backup"][i]}</td><td>${s.a} / ${s.b}</td><td>${s.fill.toFixed(1)}%</td><td>${money(s.realized)}</td></tr>`).join("")}</tbody></table>
+    <p class="note">Regular capacity is fixed at 60% Jumbo and 40% Lunch. Only emergency reservations change. Weights blend expected cost and the worst 10% of paired simulations. Fixed plans keep unused capacity idle.</p></article>`;
+  $("joint").insertAdjacentHTML(
+    "beforeend",
+    `<article class="card jointTop"><div class="heading"><h2>Decision stability</h2><button id="stability">Run 5 seeds →</button></div><p id="stabilityText">Check whether resampling different weeks changes the reservation for this period.</p></article>`,
+  );
+  $("stability").onclick = () => {
+    const answers = [7241, 17, 101, 2718, 4242].map((seed) => {
+      const pair = activePair().map((s) => prepare(s, dateOffset + 28, seed));
+      return solveJoint(pair, settings, $("model").selectedIndex).best;
+    });
+    const matches = answers.filter(
+      (s) => s.a === best.a && s.b === best.b,
+    ).length;
+    $("stabilityText").textContent =
+      matches +
+      " of 5 draws match the selected caps, including the original seed. Jumbo / Lunch pairs in order: " +
+      answers.map((s) => s.a + " / " + s.b).join(" · ") +
+      ".";
+  };
+  function inspect(s) {
+    $("planList").selectedIndex = scores.indexOf(s);
+    document
+      .querySelectorAll("[data-cell]")
+      .forEach((b) =>
+        b.setAttribute("aria-pressed", scores[b.dataset.cell] === s),
+      );
+    $("inspect").innerHTML =
+      `<b>Jumbo ${s.a} &nbsp; / &nbsp; Lunch ${s.b}</b>${[
+        ["Mean", s.mean],
+        ["Worst 10% avg.", s.tail],
+        ["Weighted cost", s.score],
+      ]
+        .map(([k, v]) => `<div>${k}<strong>${money(v)}</strong></div>`)
+        .join("")}`;
+  }
+  inspect(best);
+  $("planList").onchange = () => inspect(scores[$("planList").selectedIndex]);
+  document.querySelectorAll("[data-period]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        jointFold = +b.dataset.period;
+        drawAllocation();
+        document
+          .querySelector('[data-period="' + jointFold + '"]')
+          .focus({ preventScroll: true });
+      }),
+  );
+  document
+    .querySelectorAll("[data-cell]")
+    .forEach((b) => (b.onclick = () => inspect(scores[b.dataset.cell])));
+  document.querySelectorAll("[data-jointfold]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        jointFold = +b.dataset.jointfold;
+        drawAllocation();
+        document
+          .querySelector('[data-jointfold="' + jointFold + '"]')
+          .focus({ preventScroll: true });
+      }),
+  );
+  const meta = {
+    ...settings,
+    source: sourceName(true),
+    firstDate: stamp(dateOffset, true),
+    model: $("model").value,
+  };
+  $("allPlans").onclick = () =>
+    download(
+      runs.flatMap((r, i) =>
+        r.scores.map((s) => ({
+          ...meta,
+          firstDate: stamp(84 + 28 * i, true),
+          period: i + 1,
+          ...s,
+          selected: s === r.best,
+        })),
+      ),
+      "plans",
+    );
+  $("sharedLedger").onclick = () =>
+    download(
+      ledgerRows(shared, { ...meta, period: jointFold + 1, fee: 10 }),
+      "sharing",
+    );
+  $("jointLedger").onclick = () =>
+    download(
+      lanes.flatMap((l, i) =>
+        l.rows.map((row) => ({
+          ...meta,
+          period: jointFold + 1,
+          ...row,
+          product: i ? "Lunch" : "Jumbo",
+        })),
+      ),
+      "joint-ledger",
+    );
+}
+</script><script>"use strict";
+const $ = (id) => document.getElementById(id);
+const money = (v) =>
+  v.toLocaleString("en-IE", {
+    style: "currency",
+    currency: "EUR",
+    maximumFractionDigits: 0,
+  });
+const num = (v) => v.toLocaleString("en-US");
+const ranges = [
+  ["start", "Outage begins", 1, 14, 1, (v) => "Day " + v],
+  ["days", "Duration", 1, 28, 1, (v) => v + " day" + (v == 1 ? "" : "s")],
+  ["uplift", "Demand change", -30, 60, 5, (v) => (v > 0 ? "+" : "") + v + "%"],
+  ["premium", "Express / unit", 5, 220, 5, (v) => "€" + (v / 100).toFixed(2)],
+];
+let state = { ...defaults },
+  result;
+for (const [id, label, min, max, step] of ranges) {
+  $("ranges").insertAdjacentHTML(
+    "beforeend",
+    `<div><label for="${id}">${label}<output id="${id}Value"></output></label>
+  <input id="${id}" type="range" min="${min}" max="${max}" step="${step}"><div class="ends"><span></span><span></span></div></div>`,
+  );
+  $(id).oninput = (e) => {
+    state[id] = +e.target.value;
+    render();
+  };
+}
+let localData = null,
+  timer = null,
+  inspectChart;
+const activePair = () => localData?.pair ?? [sales, lunch];
+const epoch = Date.UTC(2010, 11, 6);
+function sourceName(joint = false) {
+  return localData && (joint || $("family").selectedIndex < 2)
+    ? "Local"
+    : "UCI";
+}
+function changeSource(data) {
+  localData = data;
+  jointWindows = undefined;
+  $("sourceTitle").textContent = data
+    ? "Data · Local pair / UCI"
+    : "Data · UCI Online Retail";
+  $("sourceFoot").textContent = data
+    ? "Local bag series · UCI Regency & Pack"
+    : "UCI Online Retail · four product families";
+  $("family").selectedIndex = 0;
+  $("fileStatus").textContent = data
+    ? "Loaded both local series. Reset keeps your data."
+    : "Example restored.";
+  changeFamily();
+}
+$("template").onclick = () =>
+  download(
+    sales.map((jumbo, i) => ({
+      date: new Date(epoch + 86400000 * i).toISOString().slice(0, 10),
+      jumbo,
+      lunch: lunch[i],
+    })),
+    "example",
+  );
+$("restore").onclick = () => changeSource(null);
+$("localFile").onchange = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 30000) throw Error("CSV exceeds 30 KB.");
+    changeSource(parseDemand(await file.text()));
+  } catch (err) {
+    $("fileStatus").textContent = err.message + " Previous data retained.";
+  } finally {
+    e.target.value = "";
+  }
+};
+let windows,
+  selectedFold = 9,
+  comparison,
+  activePage = "lab";
+function changeFamily() {
+  const source = [...activePair(), regency, pack][$("family").selectedIndex];
+  windows = Array.from({ length: 10 }, (_, i) => prepare(source, 112 + 28 * i));
+  render();
+}
+$("family").onchange = changeFamily;
+$("model").onchange = render;
+function page(id) {
+  stopPlayback();
+  activePage = id;
+  const isJoint = id === "joint";
+  $("jointControls").hidden = !isJoint;
+  $("family").parentElement.hidden = isJoint;
+  $("export").hidden = isJoint;
+  $("idea").hidden = isJoint;
+  document.querySelector(".presets").hidden = isJoint;
+  document.querySelector("h1").textContent = isJoint
+    ? "Shared capacity planner"
+    : "Supply network simulator";
+  document.querySelector(".intro p").textContent = isJoint
+    ? "Allocate one emergency lane between Jumbo Bag and Lunch Bag."
+    : "Stress-test a supplier outage and compare recovery strategies.";
+  if (isJoint) drawAllocation();
+  if (id === "validation") drawValidation();
+  for (const button of document.querySelectorAll("nav button")) {
+    const active = button.dataset.page === id;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", active);
+    $(button.dataset.page).hidden = !active;
+  }
+}
+document
+  .querySelectorAll("nav button")
+  .forEach((b) => (b.onclick = () => page(b.dataset.page)));
+$("site").onchange = (e) => selectSite(e.target.value);
+function selectSite(site) {
+  state.site = site;
+  render();
+}
+$("reset").onclick = () => {
+  state = { ...defaults };
+  resetAllocation();
+  selectedFold = 9;
+  $("model").selectedIndex = $("family").selectedIndex = 0;
+  changeFamily();
+};
+const cases = [
+  { days: 3, uplift: 0 },
+  { uplift: 45, days: 20 },
+  { premium: 205, uplift: 0 },
+  { start: 9, days: 8, uplift: 10 },
+];
+document.querySelectorAll("[data-case]").forEach(
+  (b) =>
+    (b.onclick = () => {
+      state = { ...defaults, ...cases[b.dataset.case] };
+      $("model").selectedIndex = $("family").selectedIndex = 0;
+      selectedFold = 9;
+      changeFamily();
+    }),
+);
+$("expand").onclick = () => {
+  const big = $("map").parentElement.classList.toggle("big");
+  $("expand").setAttribute(
+    "aria-label",
+    big ? "Collapse network" : "Expand network",
+  );
+};
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") $("map").parentElement.classList.remove("big");
+});
+
+const locations = {
+  Turin: [147, 196],
+  Milan: [342, 125],
+  Venice: [752, 130],
+  Genoa: [307, 318],
+  Bologna: [622, 300],
+};
+function stopPlayback() {
+  clearInterval(timer);
+  timer = null;
+  $("play").textContent = "▶︎";
+  $("play").setAttribute("aria-label", "Play replay");
+}
+function showDay(day) {
+  const row = result.plan.rows[day - 1];
+  $("daySlider").value = day;
+  $("dayBadge").textContent = "Day " + day;
+  $("phase").textContent = row.outage
+    ? state.site + " offline"
+    : "Normal supply";
+  $("phase").classList.toggle("offline", row.outage);
+  $("flow").innerHTML = [
+    ["Received", row.received],
+    ["Demand", row.units],
+    ["Missed", row.shortage],
+    ["Regular sent", row.regular],
+    ["Express sent", row.express],
+  ]
+    .map(([k, v]) => `<span>${k}<b>${num(v)}</b></span>`)
+    .join("");
+  inspectChart(day - 1);
+  drawMap(row);
+}
+$("daySlider").oninput = (e) => {
+  stopPlayback();
+  showDay(+e.target.value);
+};
+$("play").onclick = () => {
+  if (timer) {
+    stopPlayback();
+    return;
+  }
+  showDay(1);
+  $("play").textContent = "Ⅱ";
+  $("play").setAttribute("aria-label", "Pause replay");
+  timer = setInterval(() => {
+    const day = +$("daySlider").value + 1;
+    showDay(day);
+    if (day === 28) stopPlayback();
+  }, 900);
+};
+function drawMap(row) {
+  const { admin_0_countries, roads, rivers_lake_centerlines, lakes } =
+    geography;
+  let svg = `<defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" stroke="#c6e7ff" opacity=".06" fill="none"/></pattern></defs>
+  <path d="${admin_0_countries}" fill="#193246" stroke="#365064"/>
+  <path d="${roads}" fill="none" stroke="#39586c" stroke-width="1" opacity=".65"/>
+  <path d="${rivers_lake_centerlines}" fill="none" stroke="#0a2033" stroke-width="2"/>
+  <path d="${lakes}" fill="#0b1c2d"/>
+  <rect width="900" height="400" fill="url(#grid)"/>
+  <g fill="#829aaa" font-size="13" letter-spacing="1">
+  <text x="452" y="81">Brescia</text><text x="560" y="119">Verona</text>
+  <text x="465" y="260">Parma</text><text x="697" y="243">Ferrara</text>
+  <text x="75" y="292">Cuneo</text><text x="780" y="312" font-style="italic">Adriatic Sea</text></g>`;
+  for (const [name, [x, y]] of Object.entries(locations)) {
+    if (name === "Bologna") continue;
+    const failed = row.outage && name === state.site,
+      reserve = name === "Genoa";
+    const color = failed
+      ? "#ff806f"
+      : reserve
+        ? row.express
+          ? "#44efc1"
+          : "#889da9"
+        : "#74bcff";
+    const path = `M${x} ${y} Q${(x + 622) / 2 + (name === "Venice" ? -48 : 0)} ${{ Turin: 178, Milan: 104, Venice: 176, Genoa: 340 }[name]} 622 300`;
+    svg += `<path d="${path}" fill="none" stroke="${color}" stroke-width="8" opacity=".11"/><path d="${path}" fill="none" stroke="${color}" stroke-width="2.8" stroke-dasharray="${failed ? "9 8" : "none"}"/>`;
+    if (
+      !failed &&
+      (reserve ? row.express : row.regular) &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      svg += `<circle r="4" fill="white"><animateMotion dur=".8s" repeatCount="1" path="${path}"/></circle>`;
+  }
+  for (const [name, [x, y]] of Object.entries(locations)) {
+    const failed = row.outage && name === state.site,
+      hub = name === "Bologna",
+      reserve = name === "Genoa";
+    const color = failed
+      ? "#ff806f"
+      : hub
+        ? "white"
+        : reserve
+          ? "#44efc1"
+          : "#74bcff";
+    const label = failed
+      ? "OUTAGE"
+      : hub
+        ? "HUB"
+        : reserve
+          ? row.express
+            ? "BACKUP"
+            : "STANDBY"
+          : "";
+    const dx = reserve ? -83 : hub ? 84 : 0,
+      dy = hub || reserve ? 0 : -44;
+    svg += `<g transform="translate(${x} ${y})" ${capacities[name] ? 'class="node" role="button" aria-label="Disrupt ' + name + '" tabindex="0" data-name="' + name + '"' : ""}>
+      <circle r="24" fill="${color}" opacity=".14"/><circle r="14" fill="#102535" stroke="${color}" stroke-width="2"/>
+      <path d="${failed ? "M-5 -5L5 5M5 -5L-5 5" : hub ? "M-7 6V-2L0 -7L7 -2V6H-7M-3 6V0H3V6" : "M0 -7L7 -3V4L0 8L-7 4V-3ZM-7 -3L0 1L7 -3M0 1V8"}" fill="none" stroke="${color}" stroke-width="1.8"/>
+      <g transform="translate(${dx} ${dy})" text-anchor="middle" font-weight="600">
+      <rect x="-57" y="${label ? -25 : -17}" width="114" height="${label ? 50 : 34}" rx="8" fill="#0a1c2d" stroke="${color}" stroke-opacity=".48"/>
+      <text fill="white" font-size="19" y="${label ? -3 : 6}">${name}</text><text y="15" font-size="11" letter-spacing="1.5" fill="${color}">${label}</text></g></g>`;
+  }
+  $("map").innerHTML = svg;
+  document.querySelectorAll(".node").forEach((n) => {
+    n.onclick = () => selectSite(n.dataset.name);
+    n.onkeydown = (e) => {
+      if (["Enter", " "].includes(e.key)) {
+        e.preventDefault();
+        selectSite(n.dataset.name);
+        document.querySelector('[data-name="' + n.dataset.name + '"]').focus();
+      }
+    };
+  });
+}
+function drawChart() {
+  const { plan, base, target } = result;
+  const x = (i) => 52 + (i * 765) / 27,
+    y = (v) => 172 - (v / target) * 145;
+  const line = (r) =>
+    r.rows.map((d, i) => (i ? "L" : "M") + x(i) + " " + y(d.stock)).join(" ");
+  const left = Math.max(52, x(state.start - 1.5)),
+    right = Math.min(817, x(state.start + state.days - 1.5));
+  $("chart").innerHTML =
+    `<svg viewBox="0 0 840 210" role="img" aria-label="Daily closing stock. Shading indicates outage days.">
+  <rect x="${left}" y="22" width="${right - left}" height="150" fill="#fff2ec"/>
+  <text x="${left}" y="16" fill="#ac503a" font-size="12">Outage</text>
+  ${[0, 0.25, 0.5, 0.75, 1].map((f) => `<path d="M52 ${y(f * target)}H817" stroke="#e0e6ea" stroke-dasharray="4 3"/><text x="42" y="${y(f * target) + 4}" text-anchor="end" fill="#738393" font-size="13">${num(Math.round(f * target))}</text>`).join("")}
+  ${[0, 4, 8, 12, 16, 20, 24, 27].map((i) => `<text x="${x(i)}" y="197" text-anchor="middle" fill="#708394" font-size="13">D${i + 1}</text>`).join("")}
+  <path d="${line(base)}" stroke="#f48b65" stroke-width="3" fill="none"/>
+  <path d="${line(plan)}" stroke="#009b7d" stroke-width="3" fill="none"/>
+  <g id="cursor"></g></svg>`;
+  function inspect(i) {
+    $("cursor").innerHTML =
+      `<path d="M${x(i)} 22V172" stroke="#718494" stroke-dasharray="3 4"/><circle cx="${x(i)}" cy="${y(plan.rows[i].stock)}" r="5" fill="#009b7d" stroke="white"/>`;
+    $("readout").innerHTML =
+      `<b>Day ${i + 1}</b><span>Demand &nbsp; ${num(plan.rows[i].units)}</span><span>Standard &nbsp; ${num(base.rows[i].stock)}</span><span>Selected &nbsp; ${num(plan.rows[i].stock)}</span>`;
+  }
+  inspectChart = inspect;
+  $("chart").onpointermove = (e) => {
+    const box = $("chart").getBoundingClientRect();
+    if (timer) return;
+    const cursorDay =
+      1 +
+      Math.max(
+        0,
+        Math.min(
+          27,
+          Math.round(
+            ((((e.clientX - box.left) * 840) / box.width - 52) * 27) / 765,
+          ),
+        ),
+      );
+    if (cursorDay !== +$("daySlider").value) showDay(cursorDay);
+  };
+}
+function render() {
+  state.days = Math.min(state.days, 29 - state.start);
+  $("site").value = state.site;
+  for (const [id, , , , , format] of ranges) {
+    const el = $(id);
+    if (id === "days") el.max = 29 - state.start;
+    el.value = state[id];
+    $(id + "Value").textContent = format(state[id]);
+    const ends = el.nextElementSibling;
+    ends.firstChild.textContent = format(el.min);
+    ends.lastChild.textContent = format(el.max);
+    el.style.background = `linear-gradient(to right,#009e7e ${(100 * (el.value - el.min)) / (el.max - el.min)}%,#e0e7eb 0)`;
+  }
+  const current = windows[9];
+  result = analyze(
+    current.series,
+    state,
+    current.forecasts[$("model").selectedIndex].trials,
+  );
+  comparison = null;
+  if (activePage === "validation") drawValidation();
+  if (activePage === "joint") drawAllocation();
+  const { best, base, plan, normal, scores } = result;
+  const savings = base.cost - plan.cost;
+  $("idea").innerHTML =
+    `<small>PERIOD 10 · POLICY</small><strong>${best.limit ? best.limit + " units/day" : "Standard only"}</strong>
+  <p>${best.limit ? "Use Genoa up to this limit when regular supply falls short during the outage." : "Express shipping did not lower average cost in the simulations."}</p>
+  <button id="review">Compare all policies →</button>`;
+  $("review").onclick = () => page("policies");
+  const cards = [
+    ["Replay cost", money(plan.cost), "vs " + money(base.cost) + " standard"],
+    [
+      "Fill rate",
+      plan.fill.toFixed(1) + "%",
+      (plan.fill >= base.fill ? "+" : "") +
+        (plan.fill - base.fill).toFixed(1) +
+        " pp vs standard",
+    ],
+    [
+      savings < 0 ? "Extra cost" : "Cost avoided",
+      money(Math.abs(savings)),
+      savings !== 0 && base.cost
+        ? ((100 * Math.abs(savings)) / base.cost).toFixed(1) +
+          "% " +
+          (savings < 0 ? "above" : "below") +
+          " standard"
+        : "No difference",
+    ],
+  ];
+  $("metrics").innerHTML = cards
+    .map(
+      ([label, value, note], i) =>
+        `<article>${label}<strong>${value}</strong><b class="${i === 2 && savings < 0 ? "bad" : ""}">${note}</b></article>`,
+    )
+    .join("");
+  $("policies").innerHTML =
+    `<small>POLICY ANALYSIS &nbsp; / &nbsp; 128 DEMAND PATHS</small><h2>${best.limit ? "Reserve up to " + best.limit + " units/day from Genoa" : "Keep standard sourcing"}</h2>
+  <p>The highlighted cap minimizes mean simulated cost. P90 is the 90th percentile of cost across the same paths. All amounts cover 28 days.</p>
+  <table><thead><tr><th>Daily cap</th><th>Mean cost</th><th>P90 cost</th><th>Replay cost</th></tr></thead><tbody>
+  ${scores.map((s) => `<tr class="${s === best ? "win" : ""}"><td>${s.limit || "Standard"} ${s === best ? "✓" : ""}</td><td>${money(s.mean)}</td><td>${money(s.p90)}</td><td>${money(replay(current.series.slice(-28), state, s.limit, result.target).cost)}</td></tr>`).join("")}</tbody></table>
+  <h3>Held-out replay · ${stamp(336)} – ${stamp(363)}</h3><p>Recorded sales adjusted by ${state.uplift}%. Both standard and selected policies face the same outage. The no-outage row isolates its impact.</p>
+  <table><thead><tr><th>Scenario</th><th>Missed units</th><th>Express units</th><th>Fill rate</th><th>Cost</th></tr></thead><tbody>${[normal, base, plan].map((r, i) => `<tr><td>${["No outage", "Standard", "Selected"][i]}</td><td>${num(r.lost)}</td><td>${num(r.backup)}</td><td>${r.fill.toFixed(1)}%</td><td>${money(r.cost)}</td></tr>`).join("")}</tbody></table>
+  <p>Selected cost includes ${money(plan.lost * 2.2)} in lost margin, ${money((plan.backup * state.premium) / 100)} in express premiums and ${money(sum(plan.rows.map((r) => r.stock)) * 0.02)} in holding costs. Figures rounded independently.</p>`;
+  drawRisk();
+  const premiums = [...new Set([10, 30, 55, 80, 120, 180, state.premium])].sort(
+    (a, b) => a - b,
+  );
+  const fees = premiums.map((premium) => {
+    const alt = analyze(
+      current.series,
+      { ...state, premium },
+      current.forecasts[$("model").selectedIndex].trials,
+    );
+    return `<button data-fee="${premium}" aria-pressed="${premium === state.premium}">€${(premium / 100).toFixed(2)}<b>${alt.best.limit}</b></button>`;
+  });
+  $("policies").insertAdjacentHTML(
+    "beforeend",
+    `<h3>How sensitive is the decision to freight?</h3><p>Each tile shows the selected daily cap at a different premium. Choose a price to rerun the scenario.</p><div class="fees">${fees.join("")}</div>`,
+  );
+  document.querySelectorAll("[data-fee]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        state.premium = +b.dataset.fee;
+        render();
+      }),
+  );
+  stopPlayback();
+  drawChart();
+  showDay(state.start);
+}
+$("export").onclick = () => {
+  const data = [];
+  for (const name of ["normal", "base", "plan"]) {
+    for (const row of result[name].rows)
+      data.push({
+        ...state,
+        source: sourceName(),
+        family: $("family").value,
+        model: $("model").value,
+        date: stamp(335 + row.day),
+        policy: name,
+        cap: name === "plan" ? result.best.limit : 0,
+        target: result.target,
+        ...row,
+      });
+  }
+  download(data, state.site);
+};
+function download(data, label) {
+  const csv = [Object.keys(data[0]), ...data.map(Object.values)]
+    .map((r) => r.join(","))
+    .join("\r\n");
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  link.download = "SupplyTwin-" + label + ".csv";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+function drawRisk() {
+  const { scores, best } = result;
+  const frontier = scores.filter(
+    (a) =>
+      !scores.some(
+        (b) =>
+          b.mean <= a.mean &&
+          b.p90 <= a.p90 &&
+          (b.mean < a.mean || b.p90 < a.p90),
+      ),
+  );
+  const max = Math.max(
+    ...scores.map((s) => s.p90),
+    ...scores.map((s) => s.mean),
+    1,
+  );
+  const low = scores.reduce((a, b) => (a.p90 <= b.p90 ? a : b));
+  $("policies").insertAdjacentHTML(
+    "beforeend",
+    `<h3>Cost and downside risk</h3>
+  <p>The lowest P90 occurs at ${low.limit} units/day. Moving there from the selected cap costs ${money(low.mean - best.mean)} more on average and reduces P90 by ${money(best.p90 - low.p90)}.</p>
+  <div class="risk">${scores.map((s) => `<div><b>${s.limit}</b><span><i style="width:${(100 * s.mean) / max}%"></i><i style="width:${(100 * s.p90) / max}%"></i></span><strong>${frontier.includes(s) ? "Frontier" : ""}</strong></div>`).join("")}</div>
+  <p>Green bars show mean cost, blue bars show P90. Frontier caps have no alternative that improves one metric without worsening the other.</p>`,
+  );
+}
+const stamp = (offset, joint = false) =>
+  new Date(
+    (sourceName(joint) === "Local" ? localData.start : epoch) +
+      offset * 86400000,
+  )
+    .toISOString()
+    .slice(0, 10);
+function drawValidation() {
+  comparison ??= backtest(windows, state);
+  const m = $("model").selectedIndex;
+  const selected = comparison[m],
+    f = selected.folds[selectedFold];
+  const winner = (k) =>
+    comparison.filter(
+      (r) =>
+        Math.abs(r[k] - Math.min(...comparison.map((x) => x[k]))) < 0.000001,
+    );
+  const accuracy = winner("wape"),
+    cost = winner("cost");
+  const cap =
+    cost.length === comparison.length
+      ? "All policies tie on average cost"
+      : cost.map((r) => r.name).join(" & ") + " leads on cost";
+  const maximum = Math.max(...f.actual, ...f.band.flat(), ...f.predicted, 1);
+  const x = (i) => 62 + i * 27,
+    y = (v) => 195 - (168 * v) / maximum;
+  const points = (arr) => arr.map((v, i) => x(i) + "," + y(v));
+  $("validation").innerHTML =
+    `<div class="heading"><small>ROLLING BACKTEST · ${sourceName()}</small><button id="foldcsv">↓ Results CSV</button></div>
+    <h2>${cap}</h2><p>${accuracy[0].name} has the lowest forecast error. Each model faces the same ten 28-day periods. Costs are averages per period.</p>
+    <div class="tablewrap"><table><thead><tr><th>Model</th><th>WAPE</th><th>Coverage</th><th>Cost</th><th>Regret</th></tr></thead><tbody>
+    ${comparison.map((r, i) => `<tr class="${i === m ? "win" : ""}"><td><button data-model="${i}">${r.name}</button></td><td>${r.wape.toFixed(1)}%</td><td>${r.coverage.toFixed(1)}%</td><td>${money(r.cost)}</td><td>${money(r.regret)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="note">Lower WAPE means smaller absolute errors relative to total sales. Coverage targets 80%. Selected mean width ${num(Math.round(selected.width))} units · interval score ${num(Math.round(selected.intervalScore))} (lower is better). Regret is extra cost versus the best cap known after each period.</p>
+    <div class="insight"><b>${selected.name} · ${$("family").value}</b><span>${money(Math.abs(selected.saving))} ${selected.saving < 0 ? "more" : "less"} per period vs standard · Higher cost in ${selected.losses} of 10 periods</span></div>
+    <h3>Explore a test period</h3>
+    <div class="folds">${selected.folds.map((d, i) => `<button data-fold="${i}" aria-pressed="${selectedFold === i}" class="${d.cost > d.standard ? "loss" : d.cost < d.standard ? "gain" : "tie"}">${i + 1}</button>`).join("")}</div>
+    <p class="note">Green saves money, red adds cost, grey ties standard sourcing. The simulator uses period 10.</p>
+    <div class="forecast"><b>${stamp(f.end - 28)} — ${stamp(f.end - 1)}</b><span>Cap &nbsp; ${f.cap}/day</span>
+    <svg viewBox="0 0 820 236" role="img" aria-label="Daily unit sales, forecast and 80 percent prediction band">
+    ${[0, 0.5, 1].map((t) => `<path d="M62 ${y(t * maximum)}H791" stroke="#30455b"/><text x="54" text-anchor="end" y="${y(t * maximum) + 5}">${num(Math.round(t * maximum))}</text>`).join("")}
+    <polygon fill="#64c8fc" opacity=".22" points="${points(
+      f.band.map((b) => b[0]),
+    )
+      .concat(points(f.band.map((b) => b[1])).reverse())
+      .join(" ")}"/>
+    <polyline stroke="#6ebaff" stroke-width="3" stroke-dasharray="6 4" fill="none" points="${points(f.predicted).join(" ")}"/>
+    <polyline stroke="#40efbb" stroke-width="3" fill="none" points="${points(f.actual).join(" ")}"/>
+    ${[0, 6, 13, 20, 27].map((i) => `<text x="${x(i)}" y="221" text-anchor="middle">D${i + 1}</text>`).join("")}</svg>
+    <div>Adjusted sales &nbsp; · &nbsp; <span>Forecast &nbsp; / &nbsp; 80% band</span></div></div>
+    <p class="note">Replay cost ${money(f.cost)} · Standard ${money(f.standard)} · Fill ${f.fill.toFixed(1)}% · Best in hindsight ${money(f.oracle)}</p>`;
+  $("foldcsv").onclick = () =>
+    download(
+      comparison.flatMap((r) =>
+        r.folds.map(({ actual, predicted, band, ...row }) => ({
+          source: sourceName(),
+          family: $("family").value,
+          ...state,
+          model: r.name,
+          from: stamp(row.end - 28),
+          to: stamp(row.end - 1),
+          ...row,
+        })),
+      ),
+      "backtest",
+    );
+  document.querySelectorAll("[data-fold]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        selectedFold = +b.dataset.fold;
+        drawValidation();
+        document
+          .querySelector('[data-fold="' + selectedFold + '"]')
+          .focus({ preventScroll: true });
+      }),
+  );
+  document.querySelectorAll("[data-model]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        $("model").selectedIndex = +b.dataset.model;
+        render();
+      }),
+  );
+}
+setupAllocation();
+changeFamily();
+</script></body></html>
