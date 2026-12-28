@@ -37,6 +37,12 @@ A follow-up check gave the equal split the same borrowing rule and surcharge. Wi
 
 Run `python3 tools/compare_sharing.py` to reproduce the [paired comparison](docs/SupplyTwin-fair-comparison.csv) and [leave-one-period-out analysis](docs/SupplyTwin-sensitivity.csv). These 80 scenarios reuse ten sales periods.
 
+### How much does one period matter?
+
+Across all ten periods, the optimized plan with sharing cost €25.76 more on average than an equal split with sharing. Leave out period 3 and the optimized plan saves €120.35. Leave out period 9 instead and it costs €145.69 more. Each calculation drops the eight settings for one period together.
+
+The [sensitivity table](docs/SupplyTwin-sensitivity.csv) shows why the choice of baseline matters. In the full sample, savings against a **fixed** equal split were €51.39. Giving both plans the same borrowing rule reverses that result. A new sales period would be a better test of a revised policy than choosing which historical periods to keep.
+
 ## Verify the release
 
 Use Node.js 22+ and Python 3.11+. No dependencies are required for core checks.
@@ -46,7 +52,7 @@ python3 tools/verify.py
 python3 tools/inventory.py docs/sharing.csv --db inventory.sqlite --name demo
 ```
 
-The first command runs the unit tests, rebuilds CSV reports and the portable app, and compares outputs byte for byte. Run it in a clean checkout, as it rewrites generated files. The second stores 56 reconciled product-days and reports €8,361.16. Use a new run name for a second import.
+The first command runs the unit tests and rebuilds the portable app and CSV reports, including the comparison with equal sharing and the sensitivity table. It compares all seven outputs byte for byte. Run it in a clean checkout, as it rewrites generated files. The second stores 56 reconciled product-days and reports €8,361.16. Use a new run name for a second import.
 
 Optional Chromium tests cover both entry points, custom input, downloads and four responsive widths. They start and close their own loopback server.
 
