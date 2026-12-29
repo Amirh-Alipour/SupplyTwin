@@ -15,6 +15,26 @@ def check(condition, message):
         raise ValueError(message)
 
 
+def read_ledger(src):
+    """Check CSV structure before DictReader can discard duplicate column names."""
+    reader = csv.reader(src, strict=True)
+    header = next(reader, [])
+    check(header and all(name.strip() for name in header), "Expected named ledger columns")
+    seen = set()
+    for name in header:
+        check(name not in seen, f"Duplicate ledger column: {name}")
+        seen.add(name)
+
+    rows = []
+    for cells in reader:
+        if not cells:
+            continue
+        check(len(cells) == len(header),
+              f"CSV line {reader.line_num}: expected {len(header)} fields, got {len(cells)}")
+        rows.append(dict(zip(header, cells)))
+    return rows
+
+
 def reconcile(records):
     """Use one arrivals queue per item and validate both allocations together."""
     check(len(records) == 56, "Expected 56 daily rows")
@@ -100,8 +120,10 @@ if __name__ == "__main__":
     parser.add_argument("--name", required=True)
     args = parser.parse_args()
     try:
-        with args.ledger.open(encoding="utf-8-sig", newline="") as src, sqlite3.connect(args.db) as con:
-            cents = store(con, args.name, list(csv.DictReader(src)))
+        with args.ledger.open(encoding="utf-8-sig", newline="") as src:
+            rows = read_ledger(src)
+        with sqlite3.connect(args.db) as con:
+            cents = store(con, args.name, rows)
         print(f"Stored {args.name}, 56 reconciled rows, total EUR {cents/100:.2f}")
     except (ValueError, sqlite3.Error, OSError, csv.Error) as exc:
         parser.error(str(exc))
