@@ -25,7 +25,7 @@ Both new families meet the prespecified checks, yet absolute error remains high.
 
 Both lanes start at five days of family-specific historical mean sales. Jumbo gets 60% of each supplier's regular capacity and Lunch gets 40%. Regular supply cannot transfer. Enumerate fixed emergency quotas a and b in steps of 50 with a + b at most the shared daily limit. Pay only on dispatch. A common one-day delay on one chosen dispatch date affects both lanes. Pending units count toward the replenishment target. No orders after day 27. Delays are announced scenario inputs.
 
-Pair the same resampled calendar weeks across products on all 128 paths. Compute mean cost and CVaR90 on **combined** path costs. CVaR90 averages the 12 highest losses and 80% of the 13th with divisor 12.8. Minimize their weighted average. Ties favor smaller total reservations then smaller Jumbo reservations. Only after selecting quotas do we replay sales. This is exact within the fixed grid and simulated sample. It cannot optimize adaptive sharing.
+Pair the same resampled calendar weeks across products on all 128 paths. Compute mean cost and CVaR90 on **combined** path costs. CVaR90 averages the 12 highest losses and 80% of the 13th with divisor 12.8. Minimize their weighted average. Ties favor smaller total reservations then smaller Jumbo reservations. The sales replay starts after quota selection. This is exact within the fixed grid and simulated sample. It cannot optimize adaptive sharing.
 
 Milan outage days 5–20, 400 units/day, emergency fee €0.55, weekday mean. Equal reserves 200 units per family. Positive differences favor the optimizer. Compare period averages, as each fold resets stock.
 

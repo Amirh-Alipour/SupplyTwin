@@ -28,6 +28,6 @@ For the default fourth period (23 May – 19 June 2011), fixed reservations were
 | Fair comparison | A single baseline overstated the benefit in period 4. Display fixed, sharing and equal costs together and report the full distribution. |
 | Integrity | A separate Python queue checks 320 single-product decisions, 80 joint choices and 4,480 sharing rows. SQLite tests reject inconsistencies, duplicates and partial transactions. |
 | Reproduction | The portable app is assembled from the script references in the source page. Core checks rebuild committed artifacts. Browser checks cover both pages, malformed imports and export consistency. |
-| Limits | These are internal checks by the authoring assistant. No independent human audit or field trial took place. One UK retailer, assumed economics and a small grid limit generalization. External sales are optional. Live synchronization and lead-time estimation require partner records. |
+| Limits | AI ran these internal checks. The release had no independent human audit or field trial. One UK retailer, assumed economics and a small grid limit generalization. External sales are optional. Live synchronization and lead-time estimation require partner records. |
 
 [Release criteria](RELEASE_PLAN.md) · [Previous evaluation](REVIEW.md) · [Model and data](MODEL.md)

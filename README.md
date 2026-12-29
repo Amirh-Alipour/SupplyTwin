@@ -10,6 +10,14 @@ Two product families compete for limited freight capacity. The simulator lets yo
 
 ![Day five of a Milan dispatch outage in the interactive scenario lab](docs/scenario.png)
 
+## Model design and implementation
+
+I designed the simulation and allocation algorithm to separate two decisions. The first is how much freight capacity to reserve for each product before demand is known. The second is whether one product can borrow the other’s unused capacity during an outage. The [quota search](joint.js) and [daily transfers](sharing.js) implement those decisions separately.
+
+AI helped build the HTML interface and visualizations, ran the [internal release checks](docs/RESULTS.md#review-record) and helped with documentation. It also proposed [CSV validation changes and regression tests](https://github.com/Amirh-Alipour/SupplyTwin/pull/2) for the inventory importer.
+
+The [first public snapshot](https://github.com/Amirh-Alipour/SupplyTwin/tree/4b71332565b6cd5c48d9c989ebc2191d185fe60a) contains the simulator, reports and earlier design notes together. The version numbers in those notes describe development stages within that snapshot.
+
 ## Run locally
 
 Download **SupplyTwin.html** and open the saved file in a modern browser. On GitHub, use **Download raw file**. The app contains all scripts, maps and data. For development, run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and visit http://127.0.0.1:8000/.
